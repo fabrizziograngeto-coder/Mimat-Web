@@ -376,8 +376,56 @@
       </div>
     </div>
 
+    <!-- 4. CATÁLOGO DE PRODUCTOS -->
+    <section id="catalogo" class="max-w-5xl mx-auto px-4 pt-6 pb-12">
+      <!-- Separador decorativo -->
+      <div class="flex items-center justify-center gap-3 mb-5">
+        <span class="h-px w-10 bg-white/15"></span>
+        <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-zinc-300 flex items-center gap-1.5">
+          <span>CATÁLOGO MIMAT</span>
+          <span class="text-[#75AADB]">★</span>
+        </span>
+        <span class="h-px w-10 bg-white/15"></span>
+      </div>
+
+      <!-- Buscador + Ordenar -->
+      <div class="flex items-center gap-2.5 mb-6">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.05 6.05a7.5 7.5 0 0 0 10.6 10.6Z" />
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Buscar modelo"
+            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#0E1117] border border-[#75AADB]/30 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/40"
+          />
+        </div>
+
+        <select
+          id="sort-select"
+          class="px-4 py-2.5 rounded-full bg-[#0E1117] border border-[#75AADB]/30 text-xs sm:text-sm font-medium text-white focus:outline-none focus:border-white/40 shrink-0"
+        >
+          <option value="featured">Destacados</option>
+          <option value="price-asc">Menor precio</option>
+          <option value="price-desc">Mayor precio</option>
+        </select>
+      </div>
+
+      <!-- Grilla de productos (2 cols móvil, 3-4 cols desktop) -->
+      <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4"></div>
+
+      <!-- Sin resultados -->
+      <div id="empty-catalog" class="hidden text-center py-12 dark-card rounded-2xl">
+        <p class="text-sm font-semibold text-white">No encontramos modelos con esa búsqueda.</p>
+        <button type="button" id="btn-reset-catalog" class="mt-3 px-5 py-2 rounded-full btn-white-pill text-xs font-bold">
+          Ver todo el catálogo
+        </button>
+      </div>
+    </section>
+
     <!-- 3B. OFERTAS POR TIEMPO LIMITADO (2 tarjetas exclusivas de liquidación) -->
-    <section id="oferta-limitada" class="max-w-5xl mx-auto px-4 pt-6 pb-2">
+    <section id="oferta-limitada" class="max-w-5xl mx-auto px-4 pt-2 pb-10">
       <div class="flex items-center justify-between mb-4">
         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#75AADB]/15 border border-[#75AADB]/45 text-[#BAE6FD] text-[11px] font-extrabold tracking-[0.14em] uppercase">
           <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse"></span>
@@ -472,54 +520,6 @@
             </button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 4. CATÁLOGO DE PRODUCTOS -->
-    <section id="catalogo" class="max-w-5xl mx-auto px-4 pt-6 pb-12">
-      <!-- Separador decorativo -->
-      <div class="flex items-center justify-center gap-3 mb-5">
-        <span class="h-px w-10 bg-white/15"></span>
-        <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-zinc-300 flex items-center gap-1.5">
-          <span>CATÁLOGO MIMAT</span>
-          <span class="text-[#75AADB]">★</span>
-        </span>
-        <span class="h-px w-10 bg-white/15"></span>
-      </div>
-
-      <!-- Buscador + Ordenar -->
-      <div class="flex items-center gap-2.5 mb-6">
-        <div class="relative flex-1">
-          <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.05 6.05a7.5 7.5 0 0 0 10.6 10.6Z" />
-          </svg>
-          <input
-            type="text"
-            id="search-input"
-            placeholder="Buscar modelo"
-            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#0E1117] border border-[#75AADB]/30 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/40"
-          />
-        </div>
-
-        <select
-          id="sort-select"
-          class="px-4 py-2.5 rounded-full bg-[#0E1117] border border-[#75AADB]/30 text-xs sm:text-sm font-medium text-white focus:outline-none focus:border-white/40 shrink-0"
-        >
-          <option value="featured">Destacados</option>
-          <option value="price-asc">Menor precio</option>
-          <option value="price-desc">Mayor precio</option>
-        </select>
-      </div>
-
-      <!-- Grilla de productos (2 cols móvil, 3-4 cols desktop) -->
-      <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4"></div>
-
-      <!-- Sin resultados -->
-      <div id="empty-catalog" class="hidden text-center py-12 dark-card rounded-2xl">
-        <p class="text-sm font-semibold text-white">No encontramos modelos con esa búsqueda.</p>
-        <button type="button" id="btn-reset-catalog" class="mt-3 px-5 py-2 rounded-full btn-white-pill text-xs font-bold">
-          Ver todo el catálogo
-        </button>
       </div>
     </section>
 
