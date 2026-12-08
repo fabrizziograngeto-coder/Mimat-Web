@@ -1338,6 +1338,7 @@
     const PRODUCTOS = [
       {
         id: 'mate-galleta-liquidacion',
+        recargoEmbalaje: 1200,
         sku: 'GALLETA-LIQ',
         ocultarEnCatalogo: true,
         nombre: 'Mate Galleta Natural (Liquidación)',
@@ -1355,6 +1356,7 @@
       },
       {
         id: 'porta-mate-auto',
+        recargoEmbalaje: 1000,
         sku: 'PORTAMATE-AUTO',
         ocultarEnCatalogo: true,
         nombre: 'Porta Mate para Auto (Cuero Sintético)',
@@ -1372,6 +1374,7 @@
       },
       {
         id: 'torpedo-cincelado',
+        recargoEmbalaje: 1200,
         sku: 'TORPEDO-VC1',
         nombre: 'Mate Torpedo Calabaza Virola Cincelada',
         categoria: 'torpedos',
@@ -1393,6 +1396,7 @@
       },
       {
         id: 'mate-galleta-forrado',
+        recargoEmbalaje: 1200,
         sku: 'GALLETA-F1',
         nombre: 'Mate Galleta Forrado',
         categoria: 'criollos',
@@ -1427,6 +1431,7 @@
       },
       {
         id: 'imperial-virola-alpaca-lisa',
+        recargoEmbalaje: 1200,
         sku: 'IMPERIAL-AL1',
         nombre: 'Mate Imperial Calabaza Virola Alpaca Lisa',
         categoria: 'imperiales',
@@ -1447,6 +1452,7 @@
       },
       {
         id: 'mate-coquito',
+        recargoEmbalaje: 1200,
         sku: 'COQUITO-01',
         nombre: 'Mate Coquito',
         categoria: 'criollos',
@@ -1467,6 +1473,7 @@
       },
       {
         id: 'termo-media-manija-acero',
+        recargoEmbalaje: 1600,
         sku: 'TERMO-MM1',
         nombre: 'Termo Media Manija Acero Inoxidable',
         categoria: 'termos',
@@ -1483,6 +1490,7 @@
       },
       {
         id: 'canasta-matera-ecocuero',
+        recargoEmbalaje: 2300,
         sku: 'CANASTA-ECO1',
         nombre: 'Canasta Matera de Ecocuero',
         categoria: 'materas',
@@ -1503,6 +1511,7 @@
       },
       {
         id: 'canasta-matera-cuero',
+        recargoEmbalaje: 2300,
         sku: 'CANASTA-CUERO1',
         nombre: 'Canasta Matera 100% Cuero',
         categoria: 'materas',
@@ -1523,6 +1532,7 @@
       },
       {
         id: 'bombillon-alpaca-bronce',
+        recargoEmbalaje: 800,
         sku: 'BOMB-ALPB1',
         nombre: 'Bombillón de Alpaca y Bronce',
         categoria: 'bombillas',
@@ -1544,6 +1554,7 @@
       },
       {
         id: 'bombilla-acero-inoxidable',
+        recargoEmbalaje: 800,
         sku: 'BOMB-INOX1',
         nombre: 'Bombilla de Acero Inoxidable',
         categoria: 'bombillas',
@@ -1657,8 +1668,15 @@
 
       const tarifaZona = zonaKey === 'patagonia' ? escalon.patagonia : escalon.nacional;
       const seguro = Math.round(valorDeclarado * TARIFAS_ANDREANI.seguroPct);
-      const sucursal = Math.round(tarifaZona.sucursal + seguro);
-      const domicilio = Math.round(tarifaZona.domicilio + seguro);
+      const recargoEmbalaje = esTucuman
+        ? 0
+        : items.reduce((maxRec, it) => {
+            const ref = PRODUCTOS.find((p) => p.id === it.id);
+            const rec = Number(it.recargoEmbalaje ?? (ref ? ref.recargoEmbalaje : 0)) || 0;
+            return Math.max(maxRec, rec);
+          }, 0);
+      const sucursal = Math.round(tarifaZona.sucursal + seguro + recargoEmbalaje);
+      const domicilio = Math.round(tarifaZona.domicilio + seguro + recargoEmbalaje);
 
       return {
         zonaKey,
@@ -1670,6 +1688,7 @@
         pesoAforado: Number(pesoAforado.toFixed(2)),
         escalonMaxKg: escalon.maxKg,
         seguro,
+        recargoEmbalaje,
         sucursal,
         domicilio
       };
