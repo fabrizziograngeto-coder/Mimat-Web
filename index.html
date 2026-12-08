@@ -376,7 +376,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Oferta 1: Mate Galleta Natural -->
-        <div class="rounded-3xl bg-gradient-to-br from-[#0C121B] via-[#101826] to-[#0B0E14] border border-[#75AADB]/40 p-4 sm:p-5 shadow-2xl flex flex-col justify-between gap-4">
+        <div id="offer1-card" class="rounded-3xl bg-gradient-to-br from-[#0C121B] via-[#101826] to-[#0B0E14] border border-[#75AADB]/40 p-4 sm:p-5 shadow-2xl flex flex-col justify-between gap-4">
           <div class="grid grid-cols-12 gap-4 items-center">
             <div class="col-span-5">
               <div class="relative aspect-square rounded-2xl overflow-hidden bg-white border border-white/15 cursor-pointer" id="btn-offer-img-open">
@@ -397,9 +397,13 @@
               <p class="text-xs text-zinc-300 leading-relaxed">
                 Calabaza natural con base firme de cuero crudo, ideal para todos los días.
               </p>
+              <div id="offer1-old-wrap" class="hidden flex items-center gap-2">
+                <span id="offer1-old" class="text-xs text-zinc-500 line-through"></span>
+                <span id="offer1-off" class="px-2 py-0.5 rounded-full bg-[#75AADB]/20 border border-[#75AADB]/45 text-[#BAE6FD] text-[10px] font-extrabold"></span>
+              </div>
               <div class="flex flex-wrap items-baseline gap-2 pt-0.5">
-                <span class="text-2xl sm:text-3xl font-black text-white">$ 16.500</span>
-                <span class="text-[10px] font-bold text-[#9FD696] bg-[#4F7A48]/20 border border-[#6FA367]/35 px-2 py-0.5 rounded-full">+16 pts</span>
+                <span id="offer1-price" class="text-2xl sm:text-3xl font-black text-white">$ 16.500</span>
+                <span id="offer1-pts" class="text-[10px] font-bold text-[#9FD696] bg-[#4F7A48]/20 border border-[#6FA367]/35 px-2 py-0.5 rounded-full">+16 pts</span>
               </div>
             </div>
           </div>
@@ -415,7 +419,7 @@
         </div>
 
         <!-- Oferta 2: Porta Mate para Auto -->
-        <div class="rounded-3xl bg-gradient-to-br from-[#0C121B] via-[#101826] to-[#0B0E14] border border-[#75AADB]/40 p-4 sm:p-5 shadow-2xl flex flex-col justify-between gap-4">
+        <div id="offer2-card" class="rounded-3xl bg-gradient-to-br from-[#0C121B] via-[#101826] to-[#0B0E14] border border-[#75AADB]/40 p-4 sm:p-5 shadow-2xl flex flex-col justify-between gap-4">
           <div class="grid grid-cols-12 gap-4 items-center">
             <div class="col-span-5">
               <div class="relative aspect-square rounded-2xl overflow-hidden bg-white border border-white/15 cursor-pointer" id="btn-offer2-img-open">
@@ -436,9 +440,13 @@
               <p class="text-xs text-zinc-300 leading-relaxed">
                 Cuero sintético negro con costura blanca reforzada y correa para colgar en el auto.
               </p>
+              <div id="offer2-old-wrap" class="hidden flex items-center gap-2">
+                <span id="offer2-old" class="text-xs text-zinc-500 line-through"></span>
+                <span id="offer2-off" class="px-2 py-0.5 rounded-full bg-[#75AADB]/20 border border-[#75AADB]/45 text-[#BAE6FD] text-[10px] font-extrabold"></span>
+              </div>
               <div class="flex flex-wrap items-baseline gap-2 pt-0.5">
-                <span class="text-2xl sm:text-3xl font-black text-white">$ 9.900</span>
-                <span class="text-[10px] font-bold text-[#9FD696] bg-[#4F7A48]/20 border border-[#6FA367]/35 px-2 py-0.5 rounded-full">+9 pts</span>
+                <span id="offer2-price" class="text-2xl sm:text-3xl font-black text-white">$ 9.900</span>
+                <span id="offer2-pts" class="text-[10px] font-bold text-[#9FD696] bg-[#4F7A48]/20 border border-[#6FA367]/35 px-2 py-0.5 rounded-full">+9 pts</span>
               </div>
             </div>
           </div>
@@ -664,6 +672,91 @@
 
           <!-- Resultado + Barra de progreso -->
           <div id="club-lookup-result" class="hidden rounded-2xl bg-[#0E100E] border border-[#6FA367]/30 p-4 sm:p-5 space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7B. PLAYLISTS OFICIALES MIMAT (Experiencia Spotify: Rock & Cumbia) -->
+    <section id="musica-mimat" class="max-w-5xl mx-auto px-4 py-8">
+      <div class="rounded-3xl bg-gradient-to-br from-[#0A0E14] via-[#0E131B] to-[#08110C] border border-[#1DB954]/30 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#1DB954]/12 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-[#75AADB]/10 blur-3xl"></div>
+
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1DB954]/15 border border-[#1DB954]/35 text-[#86EFAC] text-[10px] font-extrabold tracking-[0.16em] uppercase">
+              <svg class="w-3.5 h-3.5 text-[#1DB954]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 1 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.723a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 1 1-.452-1.493c3.632-1.102 8.147-.568 11.232 1.329a.78.78 0 0 1 .257 1.073zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.935.935 0 1 1-.543-1.79c3.532-1.072 9.404-.865 13.115 1.338a.935.935 0 0 1-.954 1.608z"/>
+              </svg>
+              EXPERIENCIA MIMAT · SPOTIFY
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+              Poné música para <span class="serif-italic font-normal text-[#BAE6FD]">tu mateada.</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-zinc-400 max-w-xl leading-relaxed">
+              Cada mate que sale de MimaT llega con nuestras playlists oficiales para acompañarte desde la primera cebada. Elegí tu ritmo y dale play acá mismo.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Playlist 1: MIMAT (Rock) -->
+          <div class="rounded-2xl bg-black/45 border border-white/10 p-3.5 flex flex-col gap-3">
+            <div class="flex items-center justify-between px-1">
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#75AADB]">Playlist Oficial 01</p>
+                <h3 class="text-base font-extrabold text-white">MIMAT (Rock)</h3>
+              </div>
+              <a
+                href="https://open.spotify.com/playlist/6FiujWLZjGXazRJkQ5cDkh?si=lrEfoVmAT0K-HmcDQuQASg"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1DB954]/15 hover:bg-[#1DB954]/25 border border-[#1DB954]/40 text-[#86EFAC] text-[11px] font-bold transition"
+              >
+                Abrir en Spotify
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+              </a>
+            </div>
+            <iframe
+              title="MIMAT (Rock) en Spotify"
+              style="border-radius:12px"
+              src="https://open.spotify.com/embed/playlist/6FiujWLZjGXazRJkQ5cDkh?utm_source=generator&theme=0"
+              width="100%"
+              height="152"
+              frameborder="0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <!-- Playlist 2: MIMAT (Cumbia) -->
+          <div class="rounded-2xl bg-black/45 border border-white/10 p-3.5 flex flex-col gap-3">
+            <div class="flex items-center justify-between px-1">
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#75AADB]">Playlist Oficial 02</p>
+                <h3 class="text-base font-extrabold text-white">MIMAT (Cumbia)</h3>
+              </div>
+              <a
+                href="https://open.spotify.com/playlist/4aapKtvf8L1JN2F5MVfVuB?si=MRP0DU7hTcu1Wy9KzsSlPw"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1DB954]/15 hover:bg-[#1DB954]/25 border border-[#1DB954]/40 text-[#86EFAC] text-[11px] font-bold transition"
+              >
+                Abrir en Spotify
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+              </a>
+            </div>
+            <iframe
+              title="MIMAT (Cumbia) en Spotify"
+              style="border-radius:12px"
+              src="https://open.spotify.com/embed/playlist/4aapKtvf8L1JN2F5MVfVuB?utm_source=generator&theme=0"
+              width="100%"
+              height="152"
+              frameborder="0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+            ></iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -1202,7 +1295,8 @@
       descuentoTransferencia: 20,      // Porcentaje OFF transferencia (ej: 20 = 20% OFF)
       cuotasSinInteres: 3,
       precioGrabado: 4500,
-      clubSheetsCsvUrl: 'https://docs.google.com/spreadsheets/d/1rR_o-FEUL4PZKY0yv0hLHRqwKJoZWGACKed73UXNyWw/export?format=csv'
+      clubSheetsCsvUrl: 'https://docs.google.com/spreadsheets/d/1rR_o-FEUL4PZKY0yv0hLHRqwKJoZWGACKed73UXNyWw/export?format=csv',
+      catalogoSheetsCsvUrl: 'https://docs.google.com/spreadsheets/d/1X9B0D11CR6aq8oul8iVn-VNmR0c41XaS36iFyQ03Jug/export?format=csv'
     };
 
     const CATEGORIAS = [
@@ -1694,7 +1788,7 @@
       const q = state.busqueda.trim().toLowerCase();
 
       let list = PRODUCTOS.filter((p) => {
-        if (p.ocultarEnCatalogo) return false;
+        if (p.activo === false || p.ocultarEnCatalogo) return false;
         const okCat = state.categoria === 'todos' || p.categoria === state.categoria;
         const okQ = !q || p.nombre.toLowerCase().includes(q) || p.descripcion.toLowerCase().includes(q);
         return okCat && okQ;
@@ -2868,7 +2962,123 @@
       });
     }
 
+    function parseSheetMoney(val) {
+      const digits = String(val || '').replace(/[^\d]/g, '');
+      return digits ? parseInt(digits, 10) : 0;
+    }
+
+    function renderOffersFromCatalog() {
+      const map = [
+        { prodId: 'mate-galleta-liquidacion', card: 'offer1-card', price: 'offer1-price', pts: 'offer1-pts', oldWrap: 'offer1-old-wrap', oldEl: 'offer1-old', offEl: 'offer1-off', btn: 'btn-offer-add' },
+        { prodId: 'porta-mate-auto', card: 'offer2-card', price: 'offer2-price', pts: 'offer2-pts', oldWrap: 'offer2-old-wrap', oldEl: 'offer2-old', offEl: 'offer2-off', btn: 'btn-offer2-add' }
+      ];
+      let visibleCount = 0;
+      map.forEach((m) => {
+        const p = PRODUCTOS.find((x) => x.id === m.prodId);
+        const cardEl = document.getElementById(m.card);
+        if (!p || !cardEl) return;
+        const showOffer = p.activo !== false && p.ocultarEnCatalogo === true;
+        cardEl.classList.toggle('hidden', !showOffer);
+        if (!showOffer) return;
+        visibleCount++;
+        const prEl = document.getElementById(m.price);
+        const ptsEl = document.getElementById(m.pts);
+        if (prEl) prEl.textContent = formatARS(p.precioLista);
+        if (ptsEl) ptsEl.textContent = `+${Math.floor(p.precioLista / 1000)} pts`;
+
+        const hasOld = p.precioAnterior && p.precioAnterior > p.precioLista;
+        const ow = document.getElementById(m.oldWrap);
+        if (ow) {
+          ow.classList.toggle('hidden', !hasOld);
+          if (hasOld) {
+            const pct = Math.round((1 - p.precioLista / p.precioAnterior) * 100);
+            document.getElementById(m.oldEl).textContent = formatARS(p.precioAnterior);
+            document.getElementById(m.offEl).textContent = `-${pct}% OFF`;
+          }
+        }
+        const addBtn = document.getElementById(m.btn);
+        if (addBtn) {
+          const sinStock = p.stock <= 0;
+          addBtn.disabled = sinStock;
+          addBtn.textContent = sinStock ? 'Sin stock' : 'Aprovechar oferta';
+          addBtn.classList.toggle('opacity-50', sinStock);
+        }
+      });
+      const sec = document.getElementById('oferta-limitada');
+      if (sec) sec.classList.toggle('hidden', visibleCount === 0);
+    }
+
+    async function syncCatalogoFromSheets() {
+      if (!CONFIG.catalogoSheetsCsvUrl) return;
+      try {
+        const sep = CONFIG.catalogoSheetsCsvUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${CONFIG.catalogoSheetsCsvUrl}${sep}_ts=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const text = await res.text();
+        if (!text || text.trim().startsWith('<')) return;
+        const lines = text.split(/\r?\n/).filter((l) => l.trim());
+        if (lines.length < 2) return;
+
+        const hdr = parseClubCsvLine(lines[0]).map((c) => c.toLowerCase().trim());
+        const idxId = hdr.findIndex((c) => c === 'id');
+        const idxNom = hdr.findIndex((c) => c.includes('nombre'));
+        const idxPre = hdr.findIndex((c) => c === 'precio');
+        const idxAnt = hdr.findIndex((c) => c.includes('anterior'));
+        const idxStk = hdr.findIndex((c) => c.includes('stock'));
+        const idxAct = hdr.findIndex((c) => c.includes('activo'));
+        const idxOfe = hdr.findIndex((c) => c.includes('oferta'));
+        if (idxId < 0) return;
+
+        let changed = false;
+        for (let r = 1; r < lines.length; r++) {
+          const cols = parseClubCsvLine(lines[r]);
+          const pid = (cols[idxId] || '').trim();
+          if (!pid) continue;
+          const prod = PRODUCTOS.find((x) => x.id === pid);
+          if (!prod) continue;
+
+          if (idxNom >= 0 && cols[idxNom] && cols[idxNom].trim()) {
+            prod.nombre = cols[idxNom].trim();
+            changed = true;
+          }
+          if (idxPre >= 0 && cols[idxPre] !== undefined && cols[idxPre].trim() !== '') {
+            const pNum = parseSheetMoney(cols[idxPre]);
+            if (pNum > 0) { prod.precioLista = pNum; changed = true; }
+          }
+          if (idxAnt >= 0 && cols[idxAnt] !== undefined) {
+            const antNum = parseSheetMoney(cols[idxAnt]);
+            if (antNum > prod.precioLista) prod.precioAnterior = antNum;
+            else delete prod.precioAnterior;
+            changed = true;
+          }
+          if (idxStk >= 0 && cols[idxStk] !== undefined && cols[idxStk].trim() !== '') {
+            const sNum = parseInt(String(cols[idxStk]).replace(/[^\d]/g, ''), 10);
+            if (!Number.isNaN(sNum)) { prod.stock = Math.max(0, sNum); changed = true; }
+          }
+          if (idxAct >= 0 && cols[idxAct] !== undefined && cols[idxAct].trim() !== '') {
+            const vAct = cols[idxAct].trim().toLowerCase();
+            prod.activo = !(vAct === 'no' || vAct === 'false' || vAct === '0');
+            changed = true;
+          }
+          if (idxOfe >= 0 && cols[idxOfe] !== undefined && cols[idxOfe].trim() !== '') {
+            const vOfe = cols[idxOfe].trim().toLowerCase();
+            if (pid === 'mate-galleta-liquidacion' || pid === 'porta-mate-auto') {
+              prod.ocultarEnCatalogo = (vOfe === 'si' || vOfe === 'sí' || vOfe === 'true' || vOfe === '1');
+              changed = true;
+            }
+          }
+        }
+        if (changed) {
+          renderOffersFromCatalog();
+          renderProducts();
+          renderCart();
+        }
+      } catch (e) {}
+    }
+
     init();
+    renderOffersFromCatalog();
+    syncCatalogoFromSheets();
   </script>
 </body>
 </html>
