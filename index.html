@@ -334,7 +334,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
           </svg>
-          <span>Retiro gratis · Plaza Mitre</span>
+          <span>Retiro gratis · Plazoleta Mitre</span>
         </div>
 
         <div class="flex items-center gap-2 text-zinc-300">
@@ -563,7 +563,7 @@
           <span class="w-9 h-9 rounded-full bg-white text-black font-black text-sm flex items-center justify-center shrink-0">2</span>
           <div>
             <h3 class="text-base font-bold text-white">Coordiná la entrega</h3>
-            <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">Elegí retiro gratis en zona Plaza Mitre o Uber Moto en Tucumán, o envío por Andreani a todo el país con cálculo en vivo.</p>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">Elegí retiro gratis en zona Plazoleta Mitre o Uber Moto en Tucumán, o envío por Andreani a todo el país con cálculo en vivo.</p>
           </div>
         </div>
 
@@ -912,7 +912,7 @@
             <span class="text-[#75AADB] text-lg font-light transition-transform duration-200 group-open:rotate-45">+</span>
           </summary>
           <div class="px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
-            En <strong class="text-zinc-200">San Miguel de Tucumán</strong> podés retirar sin cargo por <strong class="text-zinc-200">zona Plaza Mitre</strong> (coordinando día y horario por WhatsApp) o pedir envío rápido por <strong class="text-zinc-200">Uber Moto</strong>. Al resto del país enviamos por <strong class="text-zinc-200">Andreani</strong> a sucursal o domicilio con cálculo en vivo desde el carrito.
+            En <strong class="text-zinc-200">San Miguel de Tucumán</strong> podés retirar sin cargo por <strong class="text-zinc-200">zona Plazoleta Mitre</strong> (coordinando día y horario por WhatsApp) o pedir envío rápido por <strong class="text-zinc-200">Uber Moto</strong>. Al resto del país enviamos por <strong class="text-zinc-200">Andreani</strong> a sucursal o domicilio con cálculo en vivo desde el carrito.
           </div>
         </details>
 
@@ -1077,7 +1077,7 @@
   <!-- =======================================================================
        CARRITO LATERAL OSCURO
        ======================================================================= -->
-  <div id="cart-drawer" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+  <div id="cart-drawer" class="fixed inset-0 z-[999999] hidden" aria-hidden="true">
     <div id="cart-backdrop" class="drawer-backdrop absolute inset-0 bg-black/70 opacity-0"></div>
     <aside id="cart-panel" class="drawer-panel ml-auto relative w-full max-w-md h-full bg-[#0E1014] border-l border-[#75AADB]/22 text-white flex flex-col shadow-2xl translate-x-full">
       <div class="px-5 h-16 flex items-center justify-between border-b border-[#75AADB]/22 shrink-0">
@@ -1095,7 +1095,7 @@
       <div class="flex-1 overflow-y-auto">
         <div id="cart-items-list" class="p-4 space-y-3"></div>
 
-        <div class="border-t border-[#75AADB]/22 bg-[#0A0C10] p-4 pb-24 sm:pb-20 space-y-3">
+        <div class="border-t border-[#75AADB]/22 bg-[#0A0C10] p-4 pb-32 sm:pb-28 space-y-3">
           <div class="px-3 py-2 rounded-xl bg-white/[0.04] border border-[#75AADB]/25 text-[11px] text-zinc-300 flex items-center justify-between">
             <span>Medio de pago</span>
             <strong class="text-[#BAE6FD]">Contado (Transferencia / Efectivo)</strong>
@@ -1119,7 +1119,7 @@
 
             <p id="cart-andreani-meta" class="text-[11px] text-zinc-400 leading-snug"></p>
             <select id="cart-shipping-select" class="w-full px-3.5 py-2.5 rounded-xl bg-[#14171D] border border-[#75AADB]/30 text-xs text-white focus:outline-none focus:border-[#75AADB]">
-              <option value="retiro">Retiro gratis — Zona Plaza Mitre (S. M. de Tucumán)</option>
+              <option value="retiro">Retiro gratis — Zona Plazoleta Mitre (S. M. de Tucumán)</option>
               <option value="uber-moto">Envío en Tucumán por Uber Moto (A coordinar)</option>
             </select>
           </div>
@@ -2464,12 +2464,12 @@
       if (esTucuman) {
         if (state.envio !== 'retiro' && state.envio !== 'uber-moto') state.envio = 'retiro';
         shipSel.innerHTML = `
-          <option value="retiro">Retiro gratis — Zona Plaza Mitre (S. M. de Tucumán)</option>
+          <option value="retiro">Retiro gratis — Zona Plazoleta Mitre (S. M. de Tucumán)</option>
           <option value="uber-moto">Envío en Tucumán por Uber Moto (A coordinar)</option>
         `;
         shipSel.value = state.envio;
         state.envioCosto = 0;
-        metaEl.textContent = 'Retiro sin cargo en zona Plaza Mitre (día y horario a coordinar por WhatsApp) o envío rápido por Uber Moto.';
+        metaEl.textContent = 'Retiro sin cargo en zona Plazoleta Mitre (día y horario a coordinar por WhatsApp) o envío rápido por Uber Moto.';
       } else {
         if (state.envio !== 'andreani-sucursal' && state.envio !== 'andreani-domicilio') state.envio = 'andreani-sucursal';
         const sucLabel = cotiz ? `Andreani Sucursal / HOP (${formatARS(cotiz.sucursal)})` : 'Andreani Sucursal / Punto HOP';
@@ -3129,9 +3129,9 @@
         if (c.esTucuman) {
           document.getElementById('pm-ship-result').innerHTML = `
             <div class="pt-1 space-y-1">
-              <div class="flex justify-between"><span>Retiro zona Plaza Mitre (Tucumán)</span><strong class="text-[#75AADB]">Gratis</strong></div>
+              <div class="flex justify-between"><span>Retiro zona Plazoleta Mitre (Tucumán)</span><strong class="text-[#75AADB]">Gratis</strong></div>
               <div class="flex justify-between"><span>Envío en Tucumán por Uber Moto</span><strong class="text-white">A coordinar</strong></div>
-              <p class="text-[10px] text-zinc-400 pt-0.5">Retiro gratis en zona Plaza Mitre (horarios a coordinar) o envío por Uber Moto.</p>
+              <p class="text-[10px] text-zinc-400 pt-0.5">Retiro gratis en zona Plazoleta Mitre (horarios a coordinar) o envío por Uber Moto.</p>
             </div>
           `;
         } else {
