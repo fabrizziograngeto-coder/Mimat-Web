@@ -563,7 +563,7 @@
           <span class="w-9 h-9 rounded-full bg-white text-black font-black text-sm flex items-center justify-center shrink-0">2</span>
           <div>
             <h3 class="text-base font-bold text-white">Coordiná la entrega</h3>
-            <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">Elegí retiro gratis en zona Plazoleta Mitre o Uber Moto en Tucumán, o envío por Andreani a todo el país con cálculo en vivo.</p>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">Elegí retiro gratis en zona Plazoleta Mitre o Uber Moto en Tucumán, o envío por Andreani o Vía Cargo a todo el país.</p>
           </div>
         </div>
 
@@ -912,7 +912,7 @@
             <span class="text-[#75AADB] text-lg font-light transition-transform duration-200 group-open:rotate-45">+</span>
           </summary>
           <div class="px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
-            En <strong class="text-zinc-200">San Miguel de Tucumán</strong> podés retirar sin cargo por <strong class="text-zinc-200">zona Plazoleta Mitre</strong> (coordinando día y horario por WhatsApp) o pedir envío rápido por <strong class="text-zinc-200">Uber Moto</strong>. Al resto del país enviamos por <strong class="text-zinc-200">Andreani</strong> a sucursal o domicilio con cálculo en vivo desde el carrito.
+            En <strong class="text-zinc-200">San Miguel de Tucumán</strong> podés retirar sin cargo por <strong class="text-zinc-200">zona Plazoleta Mitre</strong> (coordinando día y horario por WhatsApp) o pedir envío rápido por <strong class="text-zinc-200">Uber Moto</strong>. Al resto del país enviamos por <strong class="text-zinc-200">Andreani</strong> o <strong class="text-zinc-200">Vía Cargo</strong> (a sucursal o domicilio), con tarifas similares y cálculo aproximado en vivo desde el carrito.
           </div>
         </details>
 
@@ -922,7 +922,7 @@
             <span class="text-[#75AADB] text-lg font-light transition-transform duration-200 group-open:rotate-45">+</span>
           </summary>
           <div class="px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
-            En Tucumán coordinamos retiro o Uber Moto en el día o dentro de las 24 hs. Los envíos por Andreani se despachan dentro de las <strong class="text-zinc-200">24 a 48 hs hábiles</strong> luego de confirmado el pago y suelen llegar en <strong class="text-zinc-200">3 a 6 días hábiles</strong> según la provincia, con código de seguimiento.
+            En Tucumán coordinamos retiro o Uber Moto en el día o dentro de las 24 hs. Los envíos por Andreani o Vía Cargo se despachan dentro de las <strong class="text-zinc-200">24 a 48 hs hábiles</strong> luego de confirmado el pago y suelen llegar en <strong class="text-zinc-200">3 a 6 días hábiles</strong> según la provincia, con código de seguimiento.
           </div>
         </details>
 
@@ -1206,7 +1206,7 @@
         <div id="pm-ship-wrap" class="p-3.5 rounded-2xl bg-white/[0.03] border border-[#75AADB]/22 space-y-2">
           <div class="flex items-center justify-between text-[11px] text-zinc-400">
             <span class="font-bold text-white">Calculá tu envío</span>
-            <span class="text-[10px] text-[#BAE6FD]">Andreani · Tucumán Uber Moto / Retiro</span>
+            <span class="text-[10px] text-[#BAE6FD]">Andreani / Vía Cargo · Tucumán Retiro / Uber</span>
           </div>
           <div class="flex gap-2">
             <input type="text" id="pm-cp-input" maxlength="4" inputmode="numeric" placeholder="Tu CP (ej: 4000, 1425, 5000, 8400)" class="flex-1 px-3 py-2 rounded-xl bg-[#090B0E] border border-[#75AADB]/30 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#75AADB]" />
@@ -2474,19 +2474,25 @@
         state.envioCosto = 0;
         metaEl.textContent = 'Retiro sin cargo en zona Plazoleta Mitre (día y horario a coordinar por WhatsApp) o envío rápido por Uber Moto.';
       } else {
-        if (state.envio !== 'andreani-sucursal' && state.envio !== 'andreani-domicilio') state.envio = 'andreani-sucursal';
+        const validNacional = ['andreani-sucursal', 'andreani-domicilio', 'viacargo-sucursal', 'viacargo-domicilio'];
+        if (!validNacional.includes(state.envio)) state.envio = 'andreani-sucursal';
         const sucLabel = cotiz ? `Andreani Sucursal / HOP (${formatARS(cotiz.sucursal)})` : 'Andreani Sucursal / Punto HOP';
         const domLabel = cotiz ? `Andreani a Domicilio (${formatARS(cotiz.domicilio)})` : 'Andreani a Domicilio';
+        const vcSucLabel = cotiz ? `Vía Cargo Sucursal (~${formatARS(cotiz.sucursal)})` : 'Vía Cargo a Sucursal (aprox.)';
+        const vcDomLabel = cotiz ? `Vía Cargo a Domicilio (~${formatARS(cotiz.domicilio)})` : 'Vía Cargo a Domicilio (aprox.)';
         shipSel.innerHTML = `
           <option value="andreani-sucursal">${sucLabel}</option>
           <option value="andreani-domicilio">${domLabel}</option>
+          <option value="viacargo-sucursal">${vcSucLabel}</option>
+          <option value="viacargo-domicilio">${vcDomLabel}</option>
         `;
         shipSel.value = state.envio;
         if (cotiz) {
-          state.envioCosto = state.envio === 'andreani-domicilio' ? cotiz.domicilio : cotiz.sucursal;
+          const esDom = state.envio === 'andreani-domicilio' || state.envio === 'viacargo-domicilio';
+          state.envioCosto = esDom ? cotiz.domicilio : cotiz.sucursal;
           metaEl.textContent = state.cp
-            ? `Andreani · ${cotiz.zonaNombre} · ${cotiz.plazo} (IVA + 1% seguro incluido)`
-            : 'Ingresá tu Código Postal de 4 dígitos para calcular el envío exacto por Andreani.';
+            ? `Andreani o Vía Cargo · ${cotiz.zonaNombre} · ${cotiz.plazo} (tarifa aprox. con IVA y seguro)`
+            : 'Ingresá tu Código Postal de 4 dígitos para calcular el envío aprox. por Andreani o Vía Cargo.';
         } else {
           state.envioCosto = 0;
           metaEl.textContent = '';
@@ -2494,7 +2500,7 @@
       }
 
       const esUber = state.envio === 'uber-moto';
-      const esAndreani = state.envio === 'andreani-sucursal' || state.envio === 'andreani-domicilio';
+      const esAndreani = ['andreani-sucursal', 'andreani-domicilio', 'viacargo-sucursal', 'viacargo-domicilio'].includes(state.envio);
       const totalConEnvio = subtotalFinal + state.envioCosto;
 
       // Badge header
@@ -2667,8 +2673,10 @@
               </div>
               <div class="flex justify-between"><span>Andreani Sucursal / Punto HOP</span><strong class="text-white">${formatARS(c.sucursal)}</strong></div>
               <div class="flex justify-between"><span>Andreani a Domicilio</span><strong class="text-white">${formatARS(c.domicilio)}</strong></div>
-              <div class="flex justify-between pt-1 border-t border-white/10"><span>Retiro en San Miguel de Tucumán</span><strong class="text-[#75AADB]">Gratis</strong></div>
-              <p class="text-[10px] text-zinc-400 pt-1">Tarifa Andreani vigente con IVA y seguro del 1% incluido.</p>
+              <div class="flex justify-between pt-1 border-t border-white/10"><span>Vía Cargo a Sucursal (aprox.)</span><strong class="text-white">~${formatARS(c.sucursal)}</strong></div>
+              <div class="flex justify-between"><span>Vía Cargo a Domicilio (aprox.)</span><strong class="text-white">~${formatARS(c.domicilio)}</strong></div>
+              <div class="flex justify-between pt-1 border-t border-white/10"><span>Retiro en Plazoleta Mitre (Tucumán)</span><strong class="text-[#75AADB]">Gratis</strong></div>
+              <p class="text-[10px] text-zinc-400 pt-1">Andreani y Vía Cargo manejan tarifas aproximadas muy similares (incluye IVA y seguro).</p>
             </div>
           `;
         }
@@ -3142,8 +3150,10 @@
             <div class="pt-1 space-y-1">
               <div class="flex justify-between"><span>Andreani Sucursal / HOP (${c.plazo})</span><strong class="text-white">${formatARS(c.sucursal)}</strong></div>
               <div class="flex justify-between"><span>Andreani a Domicilio (${c.plazo})</span><strong class="text-white">${formatARS(c.domicilio)}</strong></div>
-              <div class="flex justify-between"><span>Retiro en San Miguel de Tucumán</span><strong class="text-[#75AADB]">Gratis</strong></div>
-              <p class="text-[10px] text-zinc-400 pt-0.5">Incluye IVA y seguro Andreani (1%).</p>
+              <div class="flex justify-between pt-1 border-t border-white/10"><span>Vía Cargo Sucursal (aprox.)</span><strong class="text-white">~${formatARS(c.sucursal)}</strong></div>
+              <div class="flex justify-between"><span>Vía Cargo a Domicilio (aprox.)</span><strong class="text-white">~${formatARS(c.domicilio)}</strong></div>
+              <div class="flex justify-between pt-1 border-t border-white/10"><span>Retiro Plazoleta Mitre (Tucumán)</span><strong class="text-[#75AADB]">Gratis</strong></div>
+              <p class="text-[10px] text-zinc-400 pt-0.5">Tarifas similares para Andreani y Vía Cargo (IVA y seguro incluidos).</p>
             </div>
           `;
         }
@@ -3197,7 +3207,7 @@
         const sel = document.getElementById('cart-shipping-select');
         const envioLabel = sel.options[sel.selectedIndex].textContent;
         const esUber = state.envio === 'uber-moto';
-        const esAndreani = state.envio === 'andreani-sucursal' || state.envio === 'andreani-domicilio';
+        const esAndreani = ['andreani-sucursal', 'andreani-domicilio', 'viacargo-sucursal', 'viacargo-domicilio'].includes(state.envio);
         const itemsTxt = state.carrito.map((i) => `• ${i.cantidad}x ${i.nombre}${i.grabado ? ` [Grabado: ${i.grabado}]` : ''}`).join('\n');
 
         const clubIdVal = (document.getElementById('cart-club-id').value || '').trim();
