@@ -346,15 +346,11 @@
       </div>
     </section>
 
-    <!-- 3. BARRA STICKY DE CATEGORÍAS (Pills horizontales con glow) -->
-    <div class="sticky top-16 z-30 bg-[#05070A]/94 backdrop-blur-md border-b border-[#75AADB]/22">
-      <div class="max-w-5xl mx-auto px-4 py-3.5">
+    <!-- 3 & 4. CATÁLOGO DE PRODUCTOS + BARRA DE CATEGORÍAS -->
+    <section id="catalogo" class="max-w-5xl mx-auto px-4 pt-2 pb-12 scroll-mt-20">
+      <div class="sticky top-16 z-30 -mx-4 px-4 py-3 mb-5 bg-[#05070A]/94 backdrop-blur-md border-b border-[#75AADB]/22">
         <div id="category-pills" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1"></div>
       </div>
-    </div>
-
-    <!-- 4. CATÁLOGO DE PRODUCTOS -->
-    <section id="catalogo" class="max-w-5xl mx-auto px-4 pt-6 pb-12">
       <!-- Separador decorativo -->
       <div class="flex items-center justify-center gap-3 mb-5">
         <span class="h-px w-10 bg-white/15"></span>
@@ -895,7 +891,7 @@
       </div>
     </section>
     <!-- 9. PREGUNTAS FRECUENTES (FAQ) -->
-    <section id="faq" class="max-w-5xl mx-auto px-4 py-10">
+    <section id="faq" class="max-w-5xl mx-auto px-4 py-10 pb-24 scroll-mt-24">
       <div class="mb-6">
         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-[#75AADB]/30 text-[10px] font-bold tracking-[0.18em] uppercase text-[#BAE6FD]">
           DESPEJÁ TUS DUDAS
@@ -1099,9 +1095,14 @@
         <div id="cart-items-list" class="p-4 space-y-3"></div>
 
         <div class="border-t border-[#75AADB]/22 bg-[#0A0C10] p-4 pb-32 sm:pb-28 space-y-3">
-          <div class="px-3 py-2 rounded-xl bg-white/[0.04] border border-[#75AADB]/25 text-[11px] text-zinc-300 flex items-center justify-between">
-            <span>Medio de pago</span>
-            <strong class="text-[#BAE6FD]">Contado (Transferencia / Efectivo)</strong>
+          <div class="px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#75AADB]/25 text-[11px] text-zinc-300 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-white">Medio de pago</span>
+              <strong class="text-[#BAE6FD]">Contado</strong>
+            </div>
+            <p class="text-[11px] text-zinc-300 leading-snug">
+              Transferencia bancaria (todo el país) o efectivo únicamente al retirar en zona Plazoleta Mitre. Los envíos por Uber Moto y Andreani se abonan previamente por transferencia.
+            </p>
           </div>
 
           <div class="space-y-2.5">
@@ -1152,18 +1153,19 @@
        ======================================================================= -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="dark-card rounded-3xl max-w-md w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
-      <div class="relative aspect-square max-h-64 bg-black shrink-0">
-        <img id="pm-img" src="" alt="" class="w-full h-full object-cover" />
-        <button type="button" id="btn-close-pm" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-black" aria-label="Cerrar">
+      <div class="relative h-60 sm:h-64 w-full bg-white flex items-center justify-center p-2 shrink-0">
+        <img id="pm-img" src="" alt="" class="max-w-full max-h-full object-contain" />
+        <button type="button" id="btn-close-pm" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/75 text-white flex items-center justify-center hover:bg-black" aria-label="Cerrar">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
         </button>
-        <span id="pm-stock-badge" class="hidden absolute top-3 left-3 px-3 py-1 rounded-full bg-white text-black text-[11px] font-extrabold"></span>
-        <div id="pm-thumbs" class="hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-2 bg-black/65 backdrop-blur-sm p-1.5 rounded-full border border-white/15"></div>
+        <span id="pm-stock-badge" class="hidden absolute top-3 left-3 px-3 py-1 rounded-full bg-white text-black text-[11px] font-extrabold shadow"></span>
       </div>
 
-      <div class="p-5 overflow-y-auto space-y-4">
+      <div id="pm-thumbs" class="hidden shrink-0 flex items-center justify-center gap-2 py-2 px-4 bg-[#0B0E14] border-b border-white/10"></div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-4">
         <div>
           <div class="flex items-start justify-between gap-2.5">
             <h3 id="pm-title" class="text-xl font-extrabold text-white leading-snug"></h3>
@@ -1223,6 +1225,9 @@
           <input type="text" id="pm-engraving-input" placeholder="Ej: Iniciales, escudo, Messi, frase..." class="hidden w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0F] border border-[#75AADB]/30 text-xs text-white focus:outline-none focus:border-white/40" />
         </div>
 
+      </div>
+
+      <div class="p-4 pt-3 border-t border-[#75AADB]/22 bg-[#0A0C10] shrink-0">
         <button type="button" id="btn-pm-add" class="w-full py-3.5 rounded-full btn-white-pill text-sm font-extrabold">
           Agregar al carrito
         </button>
@@ -2476,10 +2481,12 @@
       } else {
         const validNacional = ['andreani-sucursal', 'andreani-domicilio', 'viacargo-sucursal', 'viacargo-domicilio'];
         if (!validNacional.includes(state.envio)) state.envio = 'andreani-sucursal';
-        const sucLabel = cotiz ? `Andreani Sucursal / HOP (${formatARS(cotiz.sucursal)})` : 'Andreani Sucursal / Punto HOP';
-        const domLabel = cotiz ? `Andreani a Domicilio (${formatARS(cotiz.domicilio)})` : 'Andreani a Domicilio';
-        const vcSucLabel = cotiz ? `Vía Cargo Sucursal (~${formatARS(cotiz.sucursal)})` : 'Vía Cargo a Sucursal (aprox.)';
-        const vcDomLabel = cotiz ? `Vía Cargo a Domicilio (~${formatARS(cotiz.domicilio)})` : 'Vía Cargo a Domicilio (aprox.)';
+        const cpValidoPais = Boolean(state.cp && state.cp.length === 4 && detectarZonaAndreani(state.cp) !== 'tucuman');
+        const cotizPais = (count > 0 && cpValidoPais) ? cotizarAndreani(state.carrito, state.cp) : null;
+        const sucLabel = cotizPais ? `Andreani Sucursal / HOP (${formatARS(cotizPais.sucursal)})` : 'Andreani Sucursal / HOP (Ingresá tu CP)';
+        const domLabel = cotizPais ? `Andreani a Domicilio (${formatARS(cotizPais.domicilio)})` : 'Andreani a Domicilio (Ingresá tu CP)';
+        const vcSucLabel = cotizPais ? `Vía Cargo Sucursal (~${formatARS(cotizPais.sucursal)})` : 'Vía Cargo a Sucursal (Ingresá tu CP)';
+        const vcDomLabel = cotizPais ? `Vía Cargo a Domicilio (~${formatARS(cotizPais.domicilio)})` : 'Vía Cargo a Domicilio (Ingresá tu CP)';
         shipSel.innerHTML = `
           <option value="andreani-sucursal">${sucLabel}</option>
           <option value="andreani-domicilio">${domLabel}</option>
@@ -2487,15 +2494,15 @@
           <option value="viacargo-domicilio">${vcDomLabel}</option>
         `;
         shipSel.value = state.envio;
-        if (cotiz) {
+        if (cotizPais) {
           const esDom = state.envio === 'andreani-domicilio' || state.envio === 'viacargo-domicilio';
-          state.envioCosto = esDom ? cotiz.domicilio : cotiz.sucursal;
-          metaEl.textContent = state.cp
-            ? `Andreani o Vía Cargo · ${cotiz.zonaNombre} · ${cotiz.plazo} (tarifa aprox. con IVA y seguro)`
-            : 'Ingresá tu Código Postal de 4 dígitos para calcular el envío aprox. por Andreani o Vía Cargo.';
+          state.envioCosto = esDom ? cotizPais.domicilio : cotizPais.sucursal;
+          metaEl.textContent = `Andreani o Vía Cargo · ${cotizPais.zonaNombre} · ${cotizPais.plazo} (tarifa aprox. con IVA y seguro)`;
         } else {
           state.envioCosto = 0;
-          metaEl.textContent = '';
+          metaEl.textContent = count > 0
+            ? 'Ingresá tu Código Postal de destino (4 dígitos) para calcular el envío exacto por Andreani o Vía Cargo.'
+            : '';
         }
       }
 
@@ -2555,7 +2562,9 @@
       const envioSummaryHtml = esUber
         ? '<span class="text-[#BAE6FD] font-semibold">Uber Moto (a coordinar)</span>'
         : (esAndreani
-            ? `<span class="text-white font-semibold">${formatARS(state.envioCosto)}</span>`
+            ? (state.envioCosto > 0
+                ? `<span class="text-white font-semibold">${formatARS(state.envioCosto)}</span>`
+                : '<span class="text-zinc-400 font-semibold">Ingresá tu CP</span>')
             : '<span class="text-[#75AADB] font-semibold">Gratis</span>');
       sumEl.innerHTML = `
         ${promoDesc > 0 ? `<div class="flex justify-between text-[#9FD696] text-xs font-semibold"><span>Promo 2x Yerbero</span><span>-${formatARS(promoDesc)}</span></div>` : ''}
@@ -3168,7 +3177,13 @@
 
       document.getElementById('btn-cart-mode-pais').addEventListener('click', () => {
         state.cartRegion = 'pais';
-        if (state.envio !== 'andreani-sucursal' && state.envio !== 'andreani-domicilio') state.envio = 'andreani-sucursal';
+        if (state.cp && detectarZonaAndreani(state.cp) === 'tucuman') {
+          state.cp = '';
+          const cpInpClear = document.getElementById('cart-cp-input');
+          if (cpInpClear) cpInpClear.value = '';
+        }
+        const validNacional = ['andreani-sucursal', 'andreani-domicilio', 'viacargo-sucursal', 'viacargo-domicilio'];
+        if (!validNacional.includes(state.envio)) state.envio = 'andreani-sucursal';
         renderCart();
         const cpInp = document.getElementById('cart-cp-input');
         if (cpInp) cpInp.focus();
@@ -3228,7 +3243,10 @@
             currency: 'ARS'
           });
         }
-        const msg = `¡Hola ${CONFIG.marca}! Quiero hacer este pedido desde la web:\n\n${itemsTxt}\n\nPago: Contado (Transferencia / Efectivo)\nEntrega: ${envioLabel}${lineaCp}\n${lineaTotal}${lineaClub}${cierre}`;
+        const pagoTexto = state.envio === 'retiro'
+          ? 'Contado (Transferencia o efectivo al retirar en Plazoleta Mitre)'
+          : 'Transferencia bancaria previa';
+        const msg = `¡Hola ${CONFIG.marca}! Quiero hacer este pedido desde la web:\n\n${itemsTxt}\n\nPago: ${pagoTexto}\nEntrega: ${envioLabel}${lineaCp}\n${lineaTotal}${lineaClub}${cierre}`;
         closeCart();
         goToWhatsApp(msg, 'Pedido listo para WhatsApp');
       });
@@ -3499,6 +3517,17 @@
 
     init();
     renderOffersFromCatalog();
+    if ('IntersectionObserver' in window) {
+      const faqEl = document.getElementById('faq');
+      const floatEl = document.getElementById('floating-cart-bar');
+      if (faqEl && floatEl) {
+        new IntersectionObserver((entries) => {
+          const inFaq = entries[0].isIntersecting;
+          const cnt = state.carrito.reduce((a, i) => a + i.cantidad, 0);
+          floatEl.classList.toggle('hidden', cnt === 0 || Boolean(state.cartOpen) || inFaq);
+        }, { threshold: 0.12 }).observe(faqEl);
+      }
+    }
     openProductFromUrl();
     syncCatalogoFromSheets();
   </script>
