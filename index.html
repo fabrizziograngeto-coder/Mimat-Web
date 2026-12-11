@@ -10,7 +10,7 @@
   <meta property="og:site_name" content="MimaT" />
   <meta property="og:title" content="MimaT — Mates artesanales y accesorios" />
   <meta property="og:description" content="Mímate con un mate. Stock real, envíos a todo el país por Andreani, retiro gratis en Tucumán y Club MimaT para sumar puntos." />
-  <meta property="og:url" content="https://mimattuctienda.netlify.app/" />
+  <meta property="og:url" content="https://mimattuctienda.vercel.app/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;1,400;1,600;1,700&display=swap" rel="stylesheet" />
@@ -952,7 +952,10 @@
             <span class="text-[#75AADB] text-lg font-light transition-transform duration-200 group-open:rotate-45">+</span>
           </summary>
           <div class="px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
-            Sí. Revisamos y embalamos cada pieza antes de despacharla. Si tu pedido llega con algún inconveniente o querés cambiar el modelo (sin uso y sin curar), escribinos por WhatsApp dentro de los <strong class="text-zinc-200">10 días</strong> de recibirlo y lo resolvemos al toque.
+            Sí, dentro de los <strong class="text-zinc-200">10 días</strong> de recibido (siempre que el mate esté <strong class="text-zinc-200">sin uso y sin curar</strong>):<br/>
+            • <strong class="text-zinc-200">Si llega con alguna falla:</strong> nosotros nos hacemos cargo del envío para cambiártelo.<br/>
+            • <strong class="text-zinc-200">Si querés cambiarlo por decisión propia</strong> (modelo o color): podés hacerlo y el costo de envío corre por cuenta del cliente.<br/>
+            Escribinos directo por WhatsApp y lo coordinamos al toque.
           </div>
         </details>
       </div>
@@ -1922,7 +1925,7 @@
     }
 
     function getProductShareUrl(id) {
-      const prodBase = 'https://mimattuctienda.netlify.app/';
+      const prodBase = 'https://mimattuctienda.vercel.app/';
       let base = prodBase;
       try {
         const { protocol, hostname, origin, pathname } = window.location;
@@ -2951,7 +2954,7 @@
       document.getElementById('btn-open-payment-info').addEventListener('click', openPayInfo);
       document.getElementById('footer-link-pagos').addEventListener('click', openPayInfo);
       document.getElementById('footer-link-cambios').addEventListener('click', () => openInfoModal('Cambios y devoluciones', `
-        <p class="text-zinc-300">Todos nuestros mates se revisan antes de despachar. Si llega con algún inconveniente o querés cambiar el modelo (sin uso), escribinos dentro de los 10 días y lo resolvemos al toque.</p>
+        <p class="text-zinc-300">Todos nuestros mates se revisan antes de despachar. Tenés 10 días para cambios siempre que el producto esté sin uso y sin curar: si llega con alguna falla, nosotros nos hacemos cargo del envío; si querés cambiarlo por decisión propia (modelo o color), el envío corre por cuenta del cliente. Escribinos por WhatsApp y lo coordinamos.</p>
       `));
 
       // Filtros catálogo
