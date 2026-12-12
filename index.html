@@ -2580,7 +2580,7 @@
       }
       if (payNote) {
         payNote.textContent = esCuotas
-          ? 'Pagás en hasta 3 cuotas sin interés con tarjeta en Mercado Pago (incluye productos + envío).'
+          ? 'Pagás solo los productos en hasta 3 cuotas sin interés con tarjeta vía Mercado Pago. El envío se abona aparte por transferencia o en destino.'
           : 'Transferencia bancaria (todo el país) o efectivo únicamente al retirar en zona Plazoleta Mitre. Los envíos por Uber Moto y Andreani se abonan previamente por transferencia.';
       }
 
@@ -2643,7 +2643,7 @@
 
       const esUber = state.envio === 'uber-moto';
       const esAndreani = ['andreani-sucursal', 'andreani-domicilio', 'viacargo-sucursal', 'viacargo-domicilio'].includes(state.envio);
-      const totalConEnvio = subtotalFinal + state.envioCosto;
+      const totalConEnvio = esCuotas ? subtotalFinal : (subtotalFinal + state.envioCosto);
 
       // Badge header
       const hBadge = document.getElementById('header-cart-count');
@@ -2655,7 +2655,7 @@
       floatBar.classList.toggle('hidden', count === 0 || Boolean(state.cartOpen));
       document.getElementById('floating-cart-label').textContent = `Ver carrito (${count})`;
       document.getElementById('floating-cart-total').textContent = formatARS(totalConEnvio);
-      document.getElementById('floating-cart-ship-note').classList.toggle('hidden', state.envioCosto <= 0);
+      document.getElementById('floating-cart-ship-note').classList.toggle('hidden', esCuotas || state.envioCosto <= 0);
 
       // Drawer
       document.getElementById('cart-drawer-count').textContent = String(count);
@@ -2703,15 +2703,16 @@
         ? '<span class="text-[#BAE6FD] font-semibold">Uber Moto (a coordinar)</span>'
         : (esAndreani
             ? (state.envioCosto > 0
-                ? `<span class="text-white font-semibold">${formatARS(state.envioCosto)}</span>`
+                ? `<span class="text-white font-semibold">${esCuotas ? `~${formatARS(state.envioCosto)} (aparte)` : formatARS(state.envioCosto)}</span>`
                 : '<span class="text-zinc-400 font-semibold">Ingresá tu CP</span>')
             : '<span class="text-[#75AADB] font-semibold">Gratis</span>');
       sumEl.innerHTML = `
         ${promoDesc > 0 ? `<div class="flex justify-between text-[#9FD696] text-xs font-semibold"><span>Promo 2x Yerbero</span><span>-${formatARS(promoDesc)}</span></div>` : ''}
-        <div class="flex justify-between text-zinc-400"><span>${esCuotas ? 'Subtotal (3 cuotas sin interés)' : 'Subtotal (contado 20% OFF)'}</span><span>${formatARS(subtotalFinal)}</span></div>
-        <div class="flex justify-between text-zinc-400"><span>Envío</span>${envioSummaryHtml}</div>
-        <div class="flex justify-between items-baseline text-base font-black text-white pt-1.5 border-t border-[#75AADB]/22"><span>${esUber ? 'Total productos' : 'Total'}</span><span>${formatARS(totalConEnvio)}</span></div>
-        ${esCuotas ? `<p class="text-[11px] text-[#BAE6FD] font-semibold text-right">3 cuotas sin interés de ${formatARS(Math.round(totalConEnvio / 3))}</p>` : ''}
+        <div class="flex justify-between text-zinc-400"><span>${esCuotas ? 'Productos (3 cuotas sin interés)' : 'Subtotal (contado 20% OFF)'}</span><span>${formatARS(subtotalFinal)}</span></div>
+        <div class="flex justify-between text-zinc-400"><span>${esCuotas && esAndreani ? 'Envío estimado (se paga aparte)' : 'Envío'}</span>${envioSummaryHtml}</div>
+        <div class="flex justify-between items-baseline text-base font-black text-white pt-1.5 border-t border-[#75AADB]/22"><span>${esCuotas || esUber ? 'Total a pagar (solo productos)' : 'Total'}</span><span>${formatARS(totalConEnvio)}</span></div>
+        ${esCuotas ? `<p class="text-[11px] text-[#BAE6FD] font-semibold text-right">3 cuotas sin interés de ${formatARS(Math.round(subtotalFinal / 3))}</p>` : ''}
+        ${esCuotas && esAndreani ? '<p class="text-[10px] text-zinc-400 text-right">El envío no entra en cuotas: se abona aparte por transferencia o en destino.</p>' : ''}
         ${esUber ? '<p class="text-[10px] text-zinc-400 text-right">+ envío Uber Moto en Tucumán a coordinar</p>' : ''}
         <div class="flex justify-between text-[11px] text-[#9FD696] pt-1"><span>Puntos Club MimaT que sumás</span><strong>+${Math.floor(subtotalFinal / 1000)} pts</strong></div>
       `;
@@ -3122,7 +3123,7 @@
 
       const openPayInfo = () => openInfoModal('Medios de pago', `
         <ul class="space-y-2.5 text-zinc-300">
-          <li>• <strong class="text-white">Hasta 3 cuotas sin interés:</strong> con tarjeta de crédito a través de <strong>Mercado Pago</strong> (al precio de lista, incluyendo el envío).</li>
+          <li>• <strong class="text-white">Hasta 3 cuotas sin interés:</strong> con tarjeta de crédito a través de <strong>Mercado Pago</strong> (solo sobre los productos; el envío se abona aparte por transferencia o en destino).</li>
           <li>• <strong class="text-[#9FD696]">20% OFF Contado:</strong> abonando por transferencia bancaria (todo el país) o en efectivo únicamente al retirar en zona Plazoleta Mitre.</li>
           <li>• Los envíos por Uber Moto, Andreani y Vía Cargo se abonan previamente antes del despacho.</li>
         </ul>
@@ -3433,7 +3434,7 @@
         const subLista = state.carrito.reduce((a, i) => a + getCartItemUnitPrice(i, esCuotas) * i.cantidad, 0);
         const promoDesc = calcPromoDescuento(state.carrito, esCuotas);
         const subFinal = Math.max(0, subLista - promoDesc);
-        const total = subFinal + state.envioCosto;
+        const total = esCuotas ? subFinal : (subFinal + state.envioCosto);
         const sel = document.getElementById('cart-shipping-select');
         const envioLabel = sel.options[sel.selectedIndex].textContent;
         const esUber = state.envio === 'uber-moto';
