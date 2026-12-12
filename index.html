@@ -326,7 +326,7 @@
           <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
           </svg>
-          <span id="trust-transfer-label" class="underline underline-offset-4 decoration-zinc-600">Transferencia o efectivo</span>
+          <span id="trust-transfer-label" class="underline underline-offset-4 decoration-zinc-600">3 cuotas sin interés o 20% OFF</span>
         </button>
 
         <div class="flex items-center gap-2 text-zinc-300">
@@ -348,7 +348,7 @@
 
     <!-- 3 & 4. CATÁLOGO DE PRODUCTOS + BARRA DE CATEGORÍAS -->
     <section id="catalogo" class="max-w-5xl mx-auto px-4 pt-2 pb-12 scroll-mt-20">
-      <div class="sticky top-16 z-30 -mx-4 px-4 py-3 mb-5 bg-[#05070A]/94 backdrop-blur-md border-b border-[#75AADB]/22">
+      <div class="sticky top-16 z-30 -mx-4 px-4 py-3.5 mb-6 bg-[#05070A] border-b border-[#75AADB]/25 shadow-[0_6px_18px_rgba(0,0,0,0.55)]">
         <div id="category-pills" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1"></div>
       </div>
       <!-- Separador decorativo -->
@@ -362,7 +362,7 @@
       </div>
 
       <!-- Buscador + Ordenar -->
-      <div class="flex items-center gap-2.5 mb-6">
+      <div class="flex items-center gap-2.5 pt-2 mb-6">
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.05 6.05a7.5 7.5 0 0 0 10.6 10.6Z" />
@@ -412,7 +412,7 @@
         <span class="text-[11px] text-zinc-400">Hasta agotar stock</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- Oferta 3: Mate Torpedo Cincelado de Alpaca -->
         <div id="offer3-card" class="rounded-3xl bg-gradient-to-br from-[#0C121B] via-[#101826] to-[#0B0E14] border border-[#75AADB]/40 p-4 sm:p-5 shadow-2xl flex flex-col justify-between gap-4">
           <div class="grid grid-cols-12 gap-4 items-center">
@@ -575,7 +575,7 @@
           <span class="w-9 h-9 rounded-full bg-white text-black font-black text-sm flex items-center justify-center shrink-0">3</span>
           <div>
             <h3 class="text-base font-bold text-white">Pagá</h3>
-            <p id="step-3-copy" class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">Abonás de contado por transferencia o efectivo al coordinar tu pedido por WhatsApp.</p>
+            <p id="step-3-copy" class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">Pagás en hasta 3 cuotas sin interés con tarjeta vía Mercado Pago, o con 20% OFF por transferencia o efectivo al retirar en Plazoleta Mitre.</p>
           </div>
         </div>
       </div>
@@ -1214,6 +1214,7 @@
             />
           </div>
 
+          <p id="cart-mp-error" class="hidden text-[11px] text-rose-300 bg-rose-500/15 border border-rose-500/35 rounded-xl px-3 py-2 leading-snug"></p>
           <button type="button" id="btn-cart-checkout" class="w-full py-3.5 rounded-full btn-white-pill text-sm font-extrabold disabled:opacity-40 disabled:cursor-not-allowed">
             Finalizar pedido por WhatsApp
           </button>
@@ -1457,7 +1458,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-white text-black text-xs font-extrabold shadow-2xl"></div>
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[1000000] px-4 py-2 rounded-full bg-white text-black text-xs font-extrabold shadow-2xl"></div>
 
   <script>
     const IMGS = {
@@ -2175,12 +2176,12 @@
                 </button>
                 ${Array.isArray(p.variantes) ? `<div class="flex items-center gap-1.5 mt-1.5">${p.variantes.map((v) => `<span class="inline-flex items-center gap-1 text-[10px] text-zinc-400"><span class="w-2.5 h-2.5 rounded-full border border-white/40 inline-block" style="background:${v.hex}"></span>${esc(v.nombre)}</span>`).join('')}</div>` : ''}
                 <div class="mt-2 space-y-1">
-                  ${isPromo ? `<p class="text-[11px] text-zinc-500 line-through leading-none">${formatARS(pOld)}</p>` : ''}
                   <div>
                     <p class="text-xs sm:text-sm font-bold text-zinc-200 leading-none">${formatARS(getPrecioCuotas(p))}</p>
                     <p class="text-[10px] text-[#BAE6FD] font-semibold mt-0.5 leading-tight">3 cuotas sin interés de ${formatARS(Math.round(getPrecioCuotas(p) / 3))}</p>
                   </div>
                   <div class="pt-1 border-t border-white/10">
+                    ${isPromo ? `<p class="text-[11px] text-zinc-500 line-through leading-none mb-0.5">${formatARS(pOld)}</p>` : ''}
                     <p class="text-base sm:text-lg font-black text-white leading-none">${formatARS(p.precioLista)}</p>
                     <p class="text-[10px] sm:text-[11px] text-[#9FD696] font-extrabold mt-0.5 leading-tight">${isPromo ? 'Oferta · 20% OFF Transf. / Efec.' : '20% OFF Transf. / Efectivo'}</p>
                   </div>
@@ -2670,6 +2671,8 @@
         return;
       }
 
+      const mpErrEl = document.getElementById('cart-mp-error');
+      if (mpErrEl) { mpErrEl.classList.add('hidden'); mpErrEl.textContent = ''; }
       checkoutBtn.disabled = false;
       checkoutBtn.textContent = esCuotas
         ? 'Pagar en 3 cuotas con Mercado Pago'
@@ -2888,12 +2891,18 @@
       renderModalVariants(p);
       document.getElementById('pm-title').textContent = p.nombre;
       document.getElementById('pm-desc').textContent = p.descripcion;
-      document.getElementById('pm-price-list').textContent = formatARS(p.precioLista);
-      const pmCuoEl = document.getElementById('pm-price-cuotas');
-      if (pmCuoEl) {
-        const pCuo = getPrecioCuotas(p);
-        pmCuoEl.textContent = `${formatARS(pCuo)} · 3 cuotas sin interés de ${formatARS(Math.round(pCuo / 3))}`;
-      }
+      const updatePmTotalPrices = () => {
+        const selRadio = document.querySelector('input[name="pm-bombilla"]:checked');
+        const bId = selRadio ? selRadio.value : '';
+        const bProd = bId ? PRODUCTOS.find((x) => x.id === bId) : null;
+        const totContado = p.precioLista + (bProd ? bProd.precioLista : 0);
+        const totCuotas = getPrecioCuotas(p) + (bProd ? getPrecioCuotas(bProd) : 0);
+        document.getElementById('pm-price-list').textContent = formatARS(totContado);
+        const pmCuoEl = document.getElementById('pm-price-cuotas');
+        if (pmCuoEl) {
+          pmCuoEl.textContent = `${formatARS(totCuotas)} · 3 cuotas sin interés de ${formatARS(Math.round(totCuotas / 3))}`;
+        }
+      };
       const oldWrap = document.getElementById('pm-price-old-wrap');
       const pOld = p.precioAnterior || p.precioAntes;
       if (pOld && pOld > p.precioLista) {
@@ -2937,8 +2946,8 @@
           const bAlpa = PRODUCTOS.find((x) => x.id === 'bombillon-alpaca-bronce');
           const opts = [
             { id: '', label: 'Solo el mate (sin bombilla)', sub: 'Incluido en el precio', available: true },
-            ...(bAcero && bAcero.activo !== false ? [{ id: bAcero.id, label: `+ ${bAcero.nombre}`, sub: bAcero.stock > 0 ? `+ ${formatARS(bAcero.precioLista)}` : 'Sin stock', available: bAcero.stock > 0 }] : []),
-            ...(bAlpa && bAlpa.activo !== false ? [{ id: bAlpa.id, label: `+ ${bAlpa.nombre}`, sub: bAlpa.stock > 0 ? `+ ${formatARS(bAlpa.precioLista)}` : 'Sin stock', available: bAlpa.stock > 0 }] : []),
+            ...(bAcero && bAcero.activo !== false ? [{ id: bAcero.id, label: `+ ${bAcero.nombre}`, sub: bAcero.stock > 0 ? `+ ${formatARS(bAcero.precioLista)} (${formatARS(getPrecioCuotas(bAcero))} cuotas)` : 'Sin stock', available: bAcero.stock > 0 }] : []),
+            ...(bAlpa && bAlpa.activo !== false ? [{ id: bAlpa.id, label: `+ ${bAlpa.nombre}`, sub: bAlpa.stock > 0 ? `+ ${formatARS(bAlpa.precioLista)} (${formatARS(getPrecioCuotas(bAlpa))} cuotas)` : 'Sin stock', available: bAlpa.stock > 0 }] : []),
           ];
           bombOptsEl.innerHTML = opts.map((o) => `
             <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition ${o.available ? 'cursor-pointer border-white/10 bg-white/[0.03] hover:border-[#75AADB]/50' : 'opacity-45 cursor-not-allowed border-white/5 bg-white/[0.01]'}">
@@ -2949,8 +2958,12 @@
               <span class="text-[11px] font-bold ${o.id === '' ? 'text-zinc-400' : 'text-[#BAE6FD]'} shrink-0">${esc(o.sub)}</span>
             </label>
           `).join('');
+          bombOptsEl.querySelectorAll('input[name="pm-bombilla"]').forEach((inp) => {
+            inp.addEventListener('change', updatePmTotalPrices);
+          });
         }
       }
+      updatePmTotalPrices();
       const pmShipWrap = document.getElementById('pm-ship-wrap');
       if (pmShipWrap) pmShipWrap.classList.toggle('hidden', Boolean(p.ocultarEnvio));
       document.getElementById('pm-cp-input').value = state.cp || '';
@@ -3109,8 +3122,9 @@
 
       const openPayInfo = () => openInfoModal('Medios de pago', `
         <ul class="space-y-2.5 text-zinc-300">
-          <li>• <strong class="text-white">Precio único de contado</strong> abonando por transferencia bancaria o en efectivo.</li>
-          <li>• Una vez confirmado tu pedido por WhatsApp te pasamos el alias para transferir o coordinamos el pago al retirar en Tucumán.</li>
+          <li>• <strong class="text-white">Hasta 3 cuotas sin interés:</strong> con tarjeta de crédito a través de <strong>Mercado Pago</strong> (al precio de lista, incluyendo el envío).</li>
+          <li>• <strong class="text-[#9FD696]">20% OFF Contado:</strong> abonando por transferencia bancaria (todo el país) o en efectivo únicamente al retirar en zona Plazoleta Mitre.</li>
+          <li>• Los envíos por Uber Moto, Andreani y Vía Cargo se abonan previamente antes del despacho.</li>
         </ul>
       `);
       document.getElementById('btn-open-payment-info').addEventListener('click', openPayInfo);
@@ -3475,16 +3489,25 @@
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)
             });
-            const data = await resp.json();
+            const data = await resp.json().catch(() => ({}));
             if (resp.ok && data.init_point) {
               window.location.href = data.init_point;
               return;
             }
-            throw new Error(data.error || 'No se pudo iniciar Mercado Pago');
+            throw new Error(data.error || `Error ${resp.status}: falta /api/create-checkout o MP_ACCESS_TOKEN en Vercel`);
           } catch (err) {
             btn.disabled = false;
             btn.textContent = prevTxt;
-            showToast('No pudimos abrir Mercado Pago. Podés finalizar por WhatsApp.');
+            const errBox = document.getElementById('cart-mp-error');
+            const isPreview = window.location.hostname.includes('googleusercontent') || window.location.protocol === 'file:' || window.location.protocol === 'about:';
+            const msgErr = isPreview
+              ? 'Estás en la vista previa: para probar Mercado Pago tenés que subir index.html + la carpeta api/ a GitHub y abrir mimattuctienda.vercel.app.'
+              : (err && err.message ? err.message : 'No pudimos conectar con Mercado Pago. Verificá api/create-checkout.js y MP_ACCESS_TOKEN en Vercel.');
+            if (errBox) {
+              errBox.textContent = msgErr;
+              errBox.classList.remove('hidden');
+            }
+            showToast('No pudimos abrir Mercado Pago.');
             return;
           }
         }
@@ -3646,7 +3669,7 @@
         const cuoEl = document.getElementById(m.cuoEl);
         if (cuoEl) {
           const pCuo = getPrecioCuotas(p);
-          cuoEl.textContent = `Lista ${formatARS(pCuo)} (3 cuotas sin interés de ${formatARS(Math.round(pCuo / 3))}) · Arriba: 20% OFF Transf./Efec.`;
+          cuoEl.textContent = `Lista ${formatARS(pCuo)} (3 cuotas sin interés de ${formatARS(Math.round(pCuo / 3))}) · Precio contado arriba (20% OFF Transf./Efec.)`;
         }
 
         const pOldOffer = p.precioAnterior || p.precioAntes;
