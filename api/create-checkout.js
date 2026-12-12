@@ -59,6 +59,11 @@ module.exports = async function handler(req, res) {
       external_reference: externalReference,
       statement_descriptor: 'MIMAT TUCUMAN',
       payment_methods: {
+        excluded_payment_types: [
+          { id: 'debit_card' },
+          { id: 'prepaid_card' },
+          { id: 'ticket' }
+        ],
         installments: 3,
         default_installments: 3
       },
