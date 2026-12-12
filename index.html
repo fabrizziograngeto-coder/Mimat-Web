@@ -196,12 +196,12 @@
   <!-- =======================================================================
        HEADER STICKY OSCURO
        ======================================================================= -->
-  <header class="sticky top-0 z-40 bg-[#05070A]/92 backdrop-blur-md border-b border-[#75AADB]/22">
+  <header class="sticky top-0 z-40 bg-[#05070A]/98 backdrop-blur-md border-b border-[#75AADB]/35 shadow-[0_8px_24px_rgba(0,0,0,0.65)]">
     <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <!-- Izquierda: Logo real de MimaT + Nombre -->
       <a href="#inicio" class="flex items-center gap-2.5 group">
         <img
-          data-img="I1" src=""
+          data-img="I1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
           alt="Logo MimaT"
           class="w-10 h-10 rounded-full object-cover bg-white ring-1 ring-[#75AADB]/50 group-hover:ring-white transition shrink-0"
         />
@@ -289,21 +289,21 @@
         <div class="md:col-span-5 relative h-[320px] sm:h-[380px] md:h-[440px] flex items-center justify-center">
           <div class="hero-float-1 absolute top-1 right-2 sm:right-5 w-44 sm:w-52 aspect-square rounded-2xl overflow-hidden border border-[#75AADB]/30 shadow-2xl">
             <img
-              data-img="I30" src=""
+              data-img="I30" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
               alt="Mate y termo MimaT en el pasto"
               class="w-full h-full object-cover"
             />
           </div>
           <div class="hero-float-2 absolute bottom-3 left-2 sm:left-3 w-36 sm:w-44 aspect-[4/5] rounded-2xl overflow-hidden border border-[#75AADB]/30 shadow-2xl">
             <img
-              data-img="I31" src=""
+              data-img="I31" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
               alt="Mate y termo MimaT en la playa al atardecer"
               class="w-full h-full object-cover"
             />
           </div>
           <div class="hero-float-3 absolute bottom-2 right-1 sm:right-0 w-28 sm:w-32 aspect-square rounded-2xl overflow-hidden border border-[#75AADB]/30 shadow-xl">
             <img
-              data-img="I32" src=""
+              data-img="I32" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
               alt="Mate cebado MimaT con virola cincelada"
               class="w-full h-full object-cover"
             />
@@ -371,8 +371,13 @@
             type="text"
             id="search-input"
             placeholder="Buscar modelo"
-            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#0E1117] border border-[#75AADB]/30 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/40"
+            class="w-full pl-10 pr-10 py-2.5 rounded-full bg-[#0E1117] border border-[#75AADB]/30 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/40"
           />
+          <button type="button" id="btn-clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 hover:text-white flex items-center justify-center transition" aria-label="Limpiar búsqueda">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
 
         <select
@@ -414,7 +419,7 @@
             <div class="col-span-5">
               <div class="relative aspect-square rounded-2xl overflow-hidden bg-white border border-white/15 cursor-pointer" id="btn-offer3-img-open">
                 <img
-                  data-img="I8" src=""
+                  data-img="I8" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                   alt="Mate Torpedo Cincelado de Alpaca en Oferta"
                   class="w-full h-full object-cover hover:scale-105 transition duration-500"
                 />
@@ -428,7 +433,7 @@
                 Mate Torpedo Cincelado de Alpaca
               </h2>
               <p class="text-xs text-zinc-300 leading-relaxed">
-                100% calabaza, forrado en cuero negro con virola cincelada de alpaca.
+                Última unidad en oferta: 100% calabaza en cuero negro con virola cincelada de alpaca (precio promo hasta agotar stock).
               </p>
               <div id="offer3-old-wrap" class="hidden flex items-center gap-2">
                 <span id="offer3-old" class="text-xs text-zinc-500 line-through"></span>
@@ -457,7 +462,7 @@
             <div class="col-span-5">
               <div class="relative aspect-square rounded-2xl overflow-hidden bg-white border border-white/15 cursor-pointer" id="btn-offer-img-open">
                 <img
-                  data-img="I3" src=""
+                  data-img="I3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                   alt="Mate Galleta Natural en Liquidación"
                   class="w-full h-full object-cover hover:scale-105 transition duration-500"
                 />
@@ -500,7 +505,7 @@
             <div class="col-span-5">
               <div class="relative aspect-square rounded-2xl overflow-hidden bg-white border border-white/15 cursor-pointer" id="btn-offer2-img-open">
                 <img
-                  data-img="I27" src=""
+                  data-img="I27" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                   alt="Porta Mate para Auto de Cuero Sintético"
                   class="w-full h-full object-cover hover:scale-105 transition duration-500"
                 />
@@ -704,91 +709,6 @@
       </div>
     </section>
 
-    <!-- 7B. PLAYLISTS OFICIALES MIMAT (Experiencia Spotify: Rock & Cumbia) -->
-    <section id="musica-mimat" class="max-w-5xl mx-auto px-4 py-8">
-      <div class="rounded-3xl bg-gradient-to-br from-[#0A0E14] via-[#0E131B] to-[#08110C] border border-[#1DB954]/30 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-        <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#1DB954]/12 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-[#75AADB]/10 blur-3xl"></div>
-
-        <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-          <div class="space-y-2">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1DB954]/15 border border-[#1DB954]/35 text-[#86EFAC] text-[10px] font-extrabold tracking-[0.16em] uppercase">
-              <svg class="w-3.5 h-3.5 text-[#1DB954]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 1 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.723a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 1 1-.452-1.493c3.632-1.102 8.147-.568 11.232 1.329a.78.78 0 0 1 .257 1.073zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.935.935 0 1 1-.543-1.79c3.532-1.072 9.404-.865 13.115 1.338a.935.935 0 0 1-.954 1.608z"/>
-              </svg>
-              EXPERIENCIA MIMAT · SPOTIFY
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
-              Poné música para <span class="serif-italic font-normal text-[#BAE6FD]">tu mateada.</span>
-            </h2>
-            <p class="text-xs sm:text-sm text-zinc-400 max-w-xl leading-relaxed">
-              Cada mate que sale de MimaT llega con nuestras playlists oficiales para acompañarte desde la primera cebada. Elegí tu ritmo y dale play acá mismo.
-            </p>
-          </div>
-        </div>
-
-        <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Playlist 1: MIMAT (Rock) -->
-          <div class="rounded-2xl bg-black/45 border border-white/10 p-3.5 flex flex-col gap-3">
-            <div class="flex items-center justify-between px-1">
-              <div>
-                <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#75AADB]">Playlist Oficial 01</p>
-                <h3 class="text-base font-extrabold text-white">MIMAT (Rock)</h3>
-              </div>
-              <a
-                href="https://open.spotify.com/playlist/6FiujWLZjGXazRJkQ5cDkh?si=lrEfoVmAT0K-HmcDQuQASg"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1DB954]/15 hover:bg-[#1DB954]/25 border border-[#1DB954]/40 text-[#86EFAC] text-[11px] font-bold transition"
-              >
-                Abrir en Spotify
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-              </a>
-            </div>
-            <iframe
-              title="MIMAT (Rock) en Spotify"
-              style="border-radius:12px"
-              src="https://open.spotify.com/embed/playlist/6FiujWLZjGXazRJkQ5cDkh?utm_source=generator&theme=0"
-              width="100%"
-              height="152"
-              frameborder="0"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-            ></iframe>
-          </div>
-
-          <!-- Playlist 2: MIMAT (Cumbia) -->
-          <div class="rounded-2xl bg-black/45 border border-white/10 p-3.5 flex flex-col gap-3">
-            <div class="flex items-center justify-between px-1">
-              <div>
-                <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#75AADB]">Playlist Oficial 02</p>
-                <h3 class="text-base font-extrabold text-white">MIMAT (Cumbia)</h3>
-              </div>
-              <a
-                href="https://open.spotify.com/playlist/4aapKtvf8L1JN2F5MVfVuB?si=MRP0DU7hTcu1Wy9KzsSlPw"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1DB954]/15 hover:bg-[#1DB954]/25 border border-[#1DB954]/40 text-[#86EFAC] text-[11px] font-bold transition"
-              >
-                Abrir en Spotify
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-              </a>
-            </div>
-            <iframe
-              title="MIMAT (Cumbia) en Spotify"
-              style="border-radius:12px"
-              src="https://open.spotify.com/embed/playlist/4aapKtvf8L1JN2F5MVfVuB?utm_source=generator&theme=0"
-              width="100%"
-              height="152"
-              frameborder="0"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-            ></iframe>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 8. COMUNIDAD MIMAT (Texto a la izquierda, imagen a la derecha) -->
     <section id="comunidad" class="max-w-5xl mx-auto px-4 py-8">
       <div class="dark-card rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
@@ -804,7 +724,7 @@
             <svg class="w-4 h-4 text-[#75AADB] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
             </svg>
-            <span>Más de <strong id="community-ig-count" class="font-extrabold text-white">375</strong> materos ya nos siguen.</span>
+            <span>Más de <strong class="font-extrabold text-white">11.7k likes en TikTok</strong> y materos en todo el país.</span>
           </div>
 
           <div class="space-y-2.5 pt-1">
@@ -832,7 +752,7 @@
                   <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8]"></span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <img data-img="I1" src="" alt="MimaT Instagram" class="w-8 h-8 rounded-full bg-white object-cover shrink-0 ring-1 ring-[#75AADB]/50" />
+                  <img data-img="I1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="MimaT Instagram" class="w-8 h-8 rounded-full bg-white object-cover shrink-0 ring-1 ring-[#75AADB]/50" />
                   <div class="min-w-0">
                     <p class="text-[11px] font-extrabold text-white truncate">@mimat.tuc</p>
                     <p class="text-[9px] text-zinc-400">133 posts · 375 seg.</p>
@@ -840,7 +760,7 @@
                 </div>
                 <p class="text-[9px] text-zinc-300 leading-snug">Mimate con un mate · Envíos a todo el país</p>
               </div>
-              <img data-img="I0" src="" alt="Reels de Instagram MimaT" class="w-full h-auto block border-t border-white/10" />
+              <img data-img="I0" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Reels de Instagram MimaT" class="w-full h-auto block border-t border-white/10" />
               <div class="px-3 py-2 bg-white/[0.03] text-[10px] font-bold text-center text-[#BAE6FD]">Ver perfil →</div>
             </button>
 
@@ -852,14 +772,14 @@
                   <span class="w-1.5 h-1.5 rounded-full bg-[#75AADB]"></span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <img data-img="I1" src="" alt="MimaT TikTok" class="w-8 h-8 rounded-full bg-white object-cover shrink-0 ring-1 ring-white/40" />
+                  <img data-img="I1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="MimaT TikTok" class="w-8 h-8 rounded-full bg-white object-cover shrink-0 ring-1 ring-white/40" />
                   <div class="min-w-0">
                     <p class="text-[11px] font-extrabold text-white truncate">@mimat.tuc</p>
                     <p class="text-[9px] text-zinc-400">571 seg. · 11.7k likes</p>
                   </div>
                 </div>
               </div>
-              <img data-img="I2" src="" alt="Videos de TikTok MimaT" class="w-full h-auto block border-t border-white/10" />
+              <img data-img="I2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Videos de TikTok MimaT" class="w-full h-auto block border-t border-white/10" />
               <div class="px-3 py-2 bg-white/[0.03] text-[10px] font-bold text-center text-zinc-200">Ver videos →</div>
             </button>
           </div>
@@ -868,7 +788,7 @@
     </section>
 
     <!-- 9. CIERRE / CONTACTO EN TARJETA MODERNA -->
-    <section class="max-w-5xl mx-auto px-4 py-10">
+    <section id="dudas-cta" class="max-w-5xl mx-auto px-4 py-10">
       <div class="dark-card rounded-3xl border border-[#75AADB]/25 p-8 sm:p-12 text-center relative overflow-hidden">
         <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-44 rounded-full bg-[#75AADB]/10 blur-3xl"></div>
         <div class="relative z-10 max-w-xl mx-auto">
@@ -918,7 +838,7 @@
             <span class="text-[#75AADB] text-lg font-light transition-transform duration-200 group-open:rotate-45">+</span>
           </summary>
           <div class="px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
-            En Tucumán coordinamos retiro o Uber Moto en el día o dentro de las 24 hs. Los envíos por Andreani o Vía Cargo se despachan dentro de las <strong class="text-zinc-200">24 a 48 hs hábiles</strong> luego de confirmado el pago y suelen llegar en <strong class="text-zinc-200">3 a 6 días hábiles</strong> según la provincia, con código de seguimiento.
+            En Tucumán coordinamos retiro o Uber Moto en el día o dentro de las 24 hs. Los envíos por Andreani o Vía Cargo se despachan dentro de las <strong class="text-zinc-200">24 a 48 hs hábiles</strong> luego de confirmado el pago y suelen llegar en <strong class="text-zinc-200">2 a 5 días hábiles</strong> en todo el país (<strong class="text-zinc-200">4 a 6 días hábiles</strong> en Patagonia/Sur), con código de seguimiento.
           </div>
         </details>
 
@@ -957,6 +877,79 @@
       </div>
     </section>
 
+    <!-- 7B. PLAYLISTS OFICIALES MIMAT (Experiencia Spotify: Rock & Cumbia) -->
+    <section id="musica-mimat" class="max-w-5xl mx-auto px-4 py-8">
+      <div class="rounded-3xl bg-gradient-to-br from-[#0A0E14] via-[#0E131B] to-[#08110C] border border-[#1DB954]/30 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#1DB954]/12 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-[#75AADB]/10 blur-3xl"></div>
+
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1DB954]/15 border border-[#1DB954]/35 text-[#86EFAC] text-[10px] font-extrabold tracking-[0.16em] uppercase">
+              <svg class="w-3.5 h-3.5 text-[#1DB954]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 1 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.723a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 1 1-.452-1.493c3.632-1.102 8.147-.568 11.232 1.329a.78.78 0 0 1 .257 1.073zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.935.935 0 1 1-.543-1.79c3.532-1.072 9.404-.865 13.115 1.338a.935.935 0 0 1-.954 1.608z"/>
+              </svg>
+              EXPERIENCIA MIMAT · SPOTIFY
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+              Poné música para <span class="serif-italic font-normal text-[#BAE6FD]">tu mateada.</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-zinc-400 max-w-xl leading-relaxed">
+              Cada mate que sale de MimaT llega con nuestras playlists oficiales para acompañarte desde la primera cebada. Elegí tu ritmo y dale play acá mismo.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Playlist 1: MIMAT (Rock) -->
+          <div class="rounded-2xl bg-black/45 border border-white/10 p-3.5 flex flex-col gap-3">
+            <div class="flex items-center justify-between px-1">
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#75AADB]">Playlist Oficial 01</p>
+                <h3 class="text-base font-extrabold text-white">MIMAT (Rock)</h3>
+              </div>
+              <a
+                href="https://open.spotify.com/playlist/6FiujWLZjGXazRJkQ5cDkh?si=lrEfoVmAT0K-HmcDQuQASg"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1DB954]/15 hover:bg-[#1DB954]/25 border border-[#1DB954]/40 text-[#86EFAC] text-[11px] font-bold transition"
+              >
+                Abrir en Spotify
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+              </a>
+            </div>
+            <div class="spotify-lazy-slot rounded-xl bg-[#0D131B] border border-white/10 p-3 flex items-center justify-between gap-3">
+              <span class="text-xs text-zinc-400">Reproductor liviano (cargalo solo si querés escuchar acá)</span>
+              <button type="button" data-spotify-embed="https://open.spotify.com/embed/playlist/6FiujWLZjGXazRJkQ5cDkh?utm_source=generator&theme=0" data-spotify-title="MIMAT (Rock) en Spotify" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold shrink-0 transition">Cargar player</button>
+            </div>
+          </div>
+
+          <!-- Playlist 2: MIMAT (Cumbia) -->
+          <div class="rounded-2xl bg-black/45 border border-white/10 p-3.5 flex flex-col gap-3">
+            <div class="flex items-center justify-between px-1">
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#75AADB]">Playlist Oficial 02</p>
+                <h3 class="text-base font-extrabold text-white">MIMAT (Cumbia)</h3>
+              </div>
+              <a
+                href="https://open.spotify.com/playlist/4aapKtvf8L1JN2F5MVfVuB?si=MRP0DU7hTcu1Wy9KzsSlPw"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1DB954]/15 hover:bg-[#1DB954]/25 border border-[#1DB954]/40 text-[#86EFAC] text-[11px] font-bold transition"
+              >
+                Abrir en Spotify
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+              </a>
+            </div>
+            <div class="spotify-lazy-slot rounded-xl bg-[#0D131B] border border-white/10 p-3 flex items-center justify-between gap-3">
+              <span class="text-xs text-zinc-400">Reproductor liviano (cargalo solo si querés escuchar acá)</span>
+              <button type="button" data-spotify-embed="https://open.spotify.com/embed/playlist/4aapKtvf8L1JN2F5MVfVuB?utm_source=generator&theme=0" data-spotify-title="MIMAT (Cumbia) en Spotify" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold shrink-0 transition">Cargar player</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- =======================================================================
@@ -971,7 +964,7 @@
       <div class="space-y-2.5">
         <div class="flex items-center gap-2.5">
           <img
-            data-img="I1" src=""
+            data-img="I1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
             alt="Logo MimaT"
             class="w-9 h-9 rounded-full object-cover bg-white ring-1 ring-[#75AADB]/40 shrink-0"
           />
@@ -1011,6 +1004,7 @@
           <h3 class="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-500 mb-3">SEGUINOS</h3>
           <ul class="space-y-2.5 text-sm text-zinc-300">
             <li><button type="button" id="footer-link-ig" class="hover:text-white transition">Instagram</button></li>
+            <li><button type="button" id="footer-link-tt" class="hover:text-white transition">TikTok</button></li>
             <li class="text-zinc-400">Tucumán, Argentina</li>
           </ul>
         </div>
@@ -1061,6 +1055,7 @@
       </div>
       <nav class="flex-1 overflow-y-auto p-4 space-y-1 text-sm">
         <a href="#catalogo" class="menu-nav-link block px-3.5 py-2.5 rounded-xl hover:bg-white/10 font-medium">Catálogo completo</a>
+        <a href="#oferta-limitada" class="menu-nav-link block px-3.5 py-2.5 rounded-xl hover:bg-white/10 font-bold text-[#BAE6FD]">Ofertas por tiempo limitado</a>
         <a href="#como-comprar" class="menu-nav-link block px-3.5 py-2.5 rounded-xl hover:bg-white/10 font-medium">Cómo comprar</a>
         <a href="#galeria" class="menu-nav-link block px-3.5 py-2.5 rounded-xl hover:bg-white/10 font-medium">Galería real</a>
         <a href="#club-mimat" class="menu-nav-link block px-3.5 py-2.5 rounded-xl hover:bg-white/10 font-bold text-[#D9B68C]">★ Club MimaT (Puntos)</a>
@@ -1076,9 +1071,9 @@
   <!-- =======================================================================
        CARRITO LATERAL OSCURO
        ======================================================================= -->
-  <div id="cart-drawer" class="fixed inset-0 z-[999999] hidden" aria-hidden="true">
+  <div id="cart-drawer" class="fixed inset-0 z-[999999] hidden overflow-hidden" aria-hidden="true">
     <div id="cart-backdrop" class="drawer-backdrop absolute inset-0 bg-black/70 opacity-0"></div>
-    <aside id="cart-panel" class="drawer-panel ml-auto relative w-full max-w-md h-full bg-[#0E1014] border-l border-[#75AADB]/22 text-white flex flex-col shadow-2xl translate-x-full">
+    <aside id="cart-panel" class="drawer-panel ml-auto relative w-full max-w-md max-w-[100vw] overflow-x-hidden h-full bg-[#0E1014] border-l border-[#75AADB]/22 text-white flex flex-col shadow-2xl translate-x-full">
       <div class="px-5 h-16 flex items-center justify-between border-b border-[#75AADB]/22 shrink-0">
         <div class="flex items-center gap-2">
           <span class="font-bold text-base">Tu carrito</span>
@@ -1091,8 +1086,8 @@
         </button>
       </div>
 
-      <div class="flex-1 overflow-y-auto">
-        <div id="cart-items-list" class="p-4 space-y-3"></div>
+      <div class="flex-1 overflow-y-auto overflow-x-hidden min-w-0 w-full">
+        <div id="cart-items-list" class="p-4 space-y-3 min-w-0 w-full"></div>
 
         <div class="border-t border-[#75AADB]/22 bg-[#0A0C10] p-4 pb-32 sm:pb-28 space-y-3">
           <div class="px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-[#75AADB]/25 text-[11px] text-zinc-300 space-y-1">
@@ -1105,7 +1100,7 @@
             </p>
           </div>
 
-          <div class="space-y-2.5">
+          <div class="space-y-2.5 min-w-0 w-full">
             <p class="text-[11px] font-bold text-zinc-300">¿Dónde recibís tu pedido?</p>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" id="btn-cart-mode-tuc" class="px-3 py-2 rounded-xl text-xs font-bold border transition bg-white text-black border-white">
@@ -1122,9 +1117,9 @@
             </div>
 
             <p id="cart-andreani-meta" class="text-[11px] text-zinc-400 leading-snug"></p>
-            <select id="cart-shipping-select" class="w-full px-3.5 py-2.5 rounded-xl bg-[#14171D] border border-[#75AADB]/30 text-xs text-white focus:outline-none focus:border-[#75AADB]">
-              <option value="retiro">Retiro gratis — Zona Plazoleta Mitre (S. M. de Tucumán)</option>
-              <option value="uber-moto">Envío en Tucumán por Uber Moto (A coordinar)</option>
+            <select id="cart-shipping-select" class="w-full max-w-full min-w-0 truncate px-3.5 py-2.5 rounded-xl bg-[#14171D] border border-[#75AADB]/30 text-xs text-white focus:outline-none focus:border-[#75AADB]">
+              <option value="retiro">Retiro gratis — Plazoleta Mitre (Tucumán)</option>
+              <option value="uber-moto">Envío Tucumán — Uber Moto (A coordinar)</option>
             </select>
           </div>
 
@@ -1154,7 +1149,7 @@
   <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="dark-card rounded-3xl max-w-md w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
       <div class="relative h-60 sm:h-64 w-full bg-white flex items-center justify-center p-2 shrink-0">
-        <img id="pm-img" src="" alt="" class="max-w-full max-h-full object-contain" />
+        <img id="pm-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Detalle del producto" class="max-w-full max-h-full object-contain" />
         <button type="button" id="btn-close-pm" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/75 text-white flex items-center justify-center hover:bg-black" aria-label="Cerrar">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -1486,6 +1481,7 @@
         nombre: 'Mate Torpedo Cincelado de Alpaca',
         categoria: 'torpedos',
         precioLista: 29900,
+        precioAnterior: 35500,
         stock: 1,
         destacado: true,
         permiteGrabado: false,
@@ -1498,7 +1494,7 @@
           IMGS["I8"],
           IMGS["I23"]
         ],
-        descripcion: 'Oferta por tiempo limitado: mate torpedo 100% calabaza forrado en cuero negro con virola cincelada de alpaca.'
+        descripcion: 'Última unidad en oferta por tiempo limitado: mate torpedo 100% calabaza en cuero negro con virola cincelada de alpaca. Misma calidad MimaT, precio promocional hasta agotar stock.'
       },
       {
         id: 'mate-galleta-liquidacion',
@@ -1508,6 +1504,7 @@
         nombre: 'Mate Galleta Natural (Liquidación)',
         categoria: 'criollos',
         precioLista: 16500,
+        precioAnterior: 21500,
         stock: 2,
         destacado: true,
         permiteGrabado: false,
@@ -1526,6 +1523,7 @@
         nombre: 'Porta Mate para Auto (Cuero Sintético)',
         categoria: 'materas',
         precioLista: 9900,
+        precioAnterior: 13500,
         stock: 5,
         destacado: true,
         permiteGrabado: false,
@@ -1556,7 +1554,7 @@
           IMGS["I10"],
           IMGS["I21"]
         ],
-        descripcion: 'Mate torpedo de calabaza seleccionada forrado en cuero negro con virola cincelada de alpaca.'
+        descripcion: 'Edición seleccionada de calabaza gruesa, cuero negro reforzado y virola cincelada artesanal de alpaca.'
       },
       {
         id: 'mate-galleta-forrado',
@@ -1612,7 +1610,7 @@
           IMGS["I19"],
           IMGS["I9"]
         ],
-        descripcion: 'Mate imperial de calabaza seleccionada forrado en cuero negro con virola de alpaca lisa y guarda cincelada.'
+        descripcion: 'Mate imperial de calabaza seleccionada forrado en cuero negro con virola superior de alpaca lisa y guarda lateral cincelada.'
       },
       {
         id: 'mate-coquito',
@@ -1659,7 +1657,7 @@
         nombre: 'Canasta Matera de Ecocuero',
         categoria: 'materas',
         precioLista: 16500,
-        stock: 0,
+        stock: 12,
         destacado: true,
         permiteGrabado: false,
         pesoKg: 0.85,
@@ -1703,7 +1701,7 @@
         precioLista: 11500,
         promoDosPor: 20000,
         ocultarEnvio: true,
-        stock: 10,
+        stock: 20,
         destacado: true,
         permiteGrabado: false,
         pesoKg: 0.15,
@@ -1966,7 +1964,7 @@
           CONFIG.seguidoresIg = rawCount.toLocaleString('es-AR');
           const heroIgEl = document.getElementById('hero-ig-count');
           if (heroIgEl) heroIgEl.textContent = CONFIG.seguidoresIg;
-          document.getElementById('community-ig-count').textContent = CONFIG.seguidoresIg;
+          const commIgEl = document.getElementById('community-ig-count'); if (commIgEl) commIgEl.textContent = CONFIG.seguidoresIg;
         }
       } catch (e) { /* mantiene CONFIG.seguidoresIg como respaldo */ }
     }
@@ -1979,7 +1977,7 @@
       document.getElementById('footer-official').textContent = `Sitio oficial de ${CONFIG.marca}.`;
       const heroIgCountEl = document.getElementById('hero-ig-count');
       if (heroIgCountEl) heroIgCountEl.textContent = CONFIG.seguidoresIg;
-      document.getElementById('community-ig-count').textContent = CONFIG.seguidoresIg;
+      const commIgEl = document.getElementById('community-ig-count'); if (commIgEl) commIgEl.textContent = CONFIG.seguidoresIg;
       document.getElementById('trust-transfer-label').textContent = 'Transferencia o efectivo';
       document.getElementById('step-3-copy').textContent =
         'Abonás de contado por transferencia bancaria o en efectivo al retirar, y nos mandás el comprobante por WhatsApp.';
@@ -2038,15 +2036,20 @@
       const q = state.busqueda.trim().toLowerCase();
 
       let list = PRODUCTOS.filter((p) => {
-        if (p.activo === false || p.ocultarEnCatalogo) return false;
+        if (p.activo === false) return false;
+        if (!q && p.ocultarEnCatalogo) return false;
         const okCat = state.categoria === 'todos' || p.categoria === state.categoria;
         const okQ = !q || p.nombre.toLowerCase().includes(q) || p.descripcion.toLowerCase().includes(q);
         return okCat && okQ;
       });
 
-      if (state.orden === 'price-asc') list.sort((a, b) => a.precioLista - b.precioLista);
-      else if (state.orden === 'price-desc') list.sort((a, b) => b.precioLista - a.precioLista);
-      else list.sort((a, b) => Number(b.destacado) - Number(a.destacado));
+      list.sort((a, b) => {
+        const stockDiff = Number(b.stock > 0) - Number(a.stock > 0);
+        if (stockDiff !== 0) return stockDiff;
+        if (state.orden === 'price-asc') return a.precioLista - b.precioLista;
+        if (state.orden === 'price-desc') return b.precioLista - a.precioLista;
+        return Number(b.destacado) - Number(a.destacado);
+      });
 
       if (list.length === 0) {
         grid.innerHTML = '';
@@ -2057,8 +2060,9 @@
       empty.classList.add('hidden');
       grid.innerHTML = list.map((p) => {
         let badge = '';
-        let isPromo = p.precioAntes && p.precioAntes > p.precioLista;
-        let pctOff = isPromo ? Math.round((1 - p.precioLista / p.precioAntes) * 100) : 0;
+        const pOld = p.precioAnterior || p.precioAntes;
+        let isPromo = pOld && pOld > p.precioLista;
+        let pctOff = isPromo ? Math.round((1 - p.precioLista / pOld) * 100) : 0;
         if (p.stock <= 0) badge = 'Sin stock';
         else if (isPromo) badge = `-${pctOff}% OFF`;
 
@@ -2076,7 +2080,7 @@
                 </button>
                 ${Array.isArray(p.variantes) ? `<div class="flex items-center gap-1.5 mt-1.5">${p.variantes.map((v) => `<span class="inline-flex items-center gap-1 text-[10px] text-zinc-400"><span class="w-2.5 h-2.5 rounded-full border border-white/40 inline-block" style="background:${v.hex}"></span>${esc(v.nombre)}</span>`).join('')}</div>` : ''}
                 <div class="mt-2">
-                  ${isPromo ? `<p class="text-xs text-zinc-500 line-through leading-none mb-1">${formatARS(p.precioAntes)}</p>` : ''}
+                  ${isPromo ? `<p class="text-xs text-zinc-500 line-through leading-none mb-1">${formatARS(pOld)}</p>` : ''}
                   <p class="text-base sm:text-lg font-black text-white leading-none">${formatARS(p.precioLista)}</p>
                   <p class="text-[11px] text-zinc-400 mt-1 leading-tight">${isPromo ? 'Precio oferta · Contado' : 'Precio de contado'}</p>
                 </div>
@@ -2472,8 +2476,8 @@
       if (esTucuman) {
         if (state.envio !== 'retiro' && state.envio !== 'uber-moto') state.envio = 'retiro';
         shipSel.innerHTML = `
-          <option value="retiro">Retiro gratis — Zona Plazoleta Mitre (S. M. de Tucumán)</option>
-          <option value="uber-moto">Envío en Tucumán por Uber Moto (A coordinar)</option>
+          <option value="retiro">Retiro gratis — Plazoleta Mitre (Tucumán)</option>
+          <option value="uber-moto">Envío Tucumán — Uber Moto (A coordinar)</option>
         `;
         shipSel.value = state.envio;
         state.envioCosto = 0;
@@ -2956,6 +2960,8 @@
       if (heroIgPillBtn) heroIgPillBtn.addEventListener('click', openIgInfo);
       document.getElementById('btn-community-ig').addEventListener('click', openIgInfo);
       document.getElementById('footer-link-ig').addEventListener('click', openIgInfo);
+      const ftTt = document.getElementById('footer-link-tt');
+      if (ftTt) ftTt.addEventListener('click', goToTikTok);
 
       // Envío y medios de pago
       document.getElementById('btn-open-shipping-calc').addEventListener('click', openShippingModal);
@@ -2992,10 +2998,25 @@
         document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
       });
 
-      document.getElementById('search-input').addEventListener('input', (e) => {
+      const searchInputEl = document.getElementById('search-input');
+      const clearSearchBtn = document.getElementById('btn-clear-search');
+      const syncClearSearchBtn = () => {
+        if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', !searchInputEl.value.trim());
+      };
+      searchInputEl.addEventListener('input', (e) => {
         state.busqueda = e.target.value;
+        syncClearSearchBtn();
         renderProducts();
       });
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener('click', () => {
+          state.busqueda = '';
+          searchInputEl.value = '';
+          syncClearSearchBtn();
+          renderProducts();
+          searchInputEl.focus();
+        });
+      }
 
       document.getElementById('sort-select').addEventListener('change', (e) => {
         state.orden = e.target.value;
@@ -3005,9 +3026,20 @@
       document.getElementById('btn-reset-catalog').addEventListener('click', () => {
         state.categoria = 'todos';
         state.busqueda = '';
-        document.getElementById('search-input').value = '';
+        searchInputEl.value = '';
+        syncClearSearchBtn();
         renderCategoryPills();
         renderProducts();
+      });
+
+      document.querySelectorAll('[data-spotify-embed]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = btn.getAttribute('data-spotify-embed');
+          const title = btn.getAttribute('data-spotify-title') || 'Spotify MimaT';
+          const slot = btn.closest('.spotify-lazy-slot');
+          if (!slot || !url) return;
+          slot.outerHTML = `<iframe title="${title}" style="border-radius:12px" src="${url}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+        });
       });
 
       // Clicks en catálogo
@@ -3398,13 +3430,14 @@
         if (prEl) prEl.textContent = formatARS(p.precioLista);
         if (ptsEl) ptsEl.textContent = `+${Math.floor(p.precioLista / 1000)} pts`;
 
-        const hasOld = p.precioAnterior && p.precioAnterior > p.precioLista;
+        const pOldOffer = p.precioAnterior || p.precioAntes;
+        const hasOld = pOldOffer && pOldOffer > p.precioLista;
         const ow = document.getElementById(m.oldWrap);
         if (ow) {
           ow.classList.toggle('hidden', !hasOld);
           if (hasOld) {
-            const pct = Math.round((1 - p.precioLista / p.precioAnterior) * 100);
-            document.getElementById(m.oldEl).textContent = formatARS(p.precioAnterior);
+            const pct = Math.round((1 - p.precioLista / pOldOffer) * 100);
+            document.getElementById(m.oldEl).textContent = formatARS(pOldOffer);
             document.getElementById(m.offEl).textContent = `-${pct}% OFF`;
           }
         }
@@ -3457,7 +3490,7 @@
             const pNum = parseSheetMoney(cols[idxPre]);
             if (pNum > 0) { prod.precioLista = pNum; changed = true; }
           }
-          if (idxAnt >= 0 && cols[idxAnt] !== undefined) {
+          if (idxAnt >= 0 && cols[idxAnt] !== undefined && cols[idxAnt].trim() !== '') {
             const antNum = parseSheetMoney(cols[idxAnt]);
             if (antNum > prod.precioLista) prod.precioAnterior = antNum;
             else delete prod.precioAnterior;
@@ -3519,13 +3552,20 @@
     renderOffersFromCatalog();
     if ('IntersectionObserver' in window) {
       const faqEl = document.getElementById('faq');
+      const dudasEl = document.getElementById('dudas-cta');
       const floatEl = document.getElementById('floating-cart-bar');
-      if (faqEl && floatEl) {
-        new IntersectionObserver((entries) => {
-          const inFaq = entries[0].isIntersecting;
+      if (floatEl && (faqEl || dudasEl)) {
+        const visibleHideZones = new Set();
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) visibleHideZones.add(en.target.id);
+            else visibleHideZones.delete(en.target.id);
+          });
           const cnt = state.carrito.reduce((a, i) => a + i.cantidad, 0);
-          floatEl.classList.toggle('hidden', cnt === 0 || Boolean(state.cartOpen) || inFaq);
-        }, { threshold: 0.12 }).observe(faqEl);
+          floatEl.classList.toggle('hidden', cnt === 0 || Boolean(state.cartOpen) || visibleHideZones.size > 0);
+        }, { threshold: 0.12 });
+        if (faqEl) obs.observe(faqEl);
+        if (dudasEl) obs.observe(dudasEl);
       }
     }
     openProductFromUrl();
