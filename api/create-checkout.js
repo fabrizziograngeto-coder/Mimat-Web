@@ -11,7 +11,7 @@ module.exports = async function handler(req, res) {
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const items = Array.isArray(body.items) ? body.items : [];
-    const shippingCost = Math.max(0, Math.round(Number(body.shippingCost) || 0));
+    const estimatedShippingCost = Math.max(0, Math.round(Number(body.estimatedShippingCost ?? body.shippingCost) || 0));
     const promoDiscount = Math.max(0, Math.round(Number(body.promoDiscount) || 0));
     const shippingLabel = String(body.shippingLabel || 'Envío').slice(0, 120);
     const cp = String(body.cp || '').replace(/\D/g, '').slice(0, 4);
@@ -21,6 +21,7 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'El carrito está vacío.' });
     }
 
+    // Mercado Pago cobra únicamente los productos (el envío se coordina y abona aparte)
     const mpItems = items.map((it, idx) => ({
       id: String(it.id || `item-${idx + 1}`).slice(0, 64),
       title: String(it.nombre || 'Producto MimaT').slice(0, 250),
@@ -39,16 +40,6 @@ module.exports = async function handler(req, res) {
           remaining = 0;
         }
       }
-    }
-
-    if (shippingCost > 0) {
-      mpItems.push({
-        id: 'envio-mimat',
-        title: cp ? `Envío (${shippingLabel} · CP ${cp})` : `Envío (${shippingLabel})`,
-        quantity: 1,
-        unit_price: shippingCost,
-        currency_id: 'ARS'
-      });
     }
 
     const origin = req.headers.origin || `https://${req.headers.host || 'mimattuctienda.vercel.app'}`;
@@ -77,6 +68,7 @@ module.exports = async function handler(req, res) {
       metadata: {
         club_id: clubId || null,
         shipping_label: shippingLabel,
+        estimated_shipping_cost: estimatedShippingCost,
         cp: cp || null
       }
     };
