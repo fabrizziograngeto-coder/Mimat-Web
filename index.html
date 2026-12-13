@@ -575,7 +575,7 @@
           <span class="w-9 h-9 rounded-full bg-white text-black font-black text-sm flex items-center justify-center shrink-0">3</span>
           <div>
             <h3 class="text-base font-bold text-white">Pagá</h3>
-            <p id="step-3-copy" class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">Pagás en hasta 3 cuotas sin interés con tarjeta vía Mercado Pago, o con 20% OFF por transferencia o efectivo al retirar en Plazoleta Mitre.</p>
+            <p id="step-3-copy" class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">Pagás en hasta 3 cuotas sin interés con tarjeta vía Mercado Pago (solo los productos), o con 20% OFF por transferencia o efectivo al retirar. Luego nos mandás el comprobante por WhatsApp y coordinamos el despacho.</p>
           </div>
         </div>
       </div>
@@ -1212,6 +1212,16 @@
               placeholder="Ej: 40123456 o tuemail@gmail.com"
               class="w-full px-3.5 py-2 rounded-xl bg-[#14171D] border border-[#6FA367]/40 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#9FD696]"
             />
+          </div>
+
+          <div id="cart-postpay-box" class="rounded-2xl bg-[#11151B] border border-[#75AADB]/25 p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold text-white tracking-tight">¿Cómo sigue después de pagar?</span>
+              <a id="cart-wa-direct-link" href="https://wa.me/5493815826171" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#9FD696] hover:underline shrink-0">
+                WhatsApp directo →
+              </a>
+            </div>
+            <div id="cart-postpay-steps" class="space-y-1.5 text-[11px] text-zinc-300 leading-snug"></div>
           </div>
 
           <p id="cart-mp-error" class="hidden text-[11px] text-rose-300 bg-rose-500/15 border border-rose-500/35 rounded-xl px-3 py-2 leading-snug"></p>
@@ -2716,6 +2726,48 @@
         ${esUber ? '<p class="text-[10px] text-zinc-400 text-right">+ envío Uber Moto en Tucumán a coordinar</p>' : ''}
         <div class="flex justify-between text-[11px] text-[#9FD696] pt-1"><span>Puntos Club MimaT que sumás</span><strong>+${Math.floor(subtotalFinal / 1000)} pts</strong></div>
       `;
+
+      const postpayStepsEl = document.getElementById('cart-postpay-steps');
+      const waDirectEl = document.getElementById('cart-wa-direct-link');
+      if (waDirectEl) {
+        const waPreset = esCuotas
+          ? '¡Hola MimaT! Acabo de pagar mi pedido en 3 cuotas sin interés por Mercado Pago. Te envío el comprobante para coordinar el envío/retiro.'
+          : '¡Hola MimaT! Quiero enviarte el comprobante de transferencia de mi pedido para coordinar el envío/retiro.';
+        waDirectEl.href = `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(waPreset)}`;
+      }
+      if (postpayStepsEl) {
+        const paso2Cuotas = esAndreani
+          ? 'Nos mandás el <strong>comprobante por WhatsApp</strong> y coordinamos el despacho (el envío se abona aparte por transferencia o en destino).'
+          : (esUber
+              ? 'Nos mandás el <strong>comprobante por WhatsApp</strong> y coordinamos el envío por Uber Moto.'
+              : 'Nos mandás el <strong>comprobante por WhatsApp</strong> y coordinamos el retiro en Plazoleta Mitre.');
+        const paso2Contado = esAndreani
+          ? 'Abonás por transferencia, nos pasás el <strong>comprobante por WhatsApp</strong> y te lo despachamos.'
+          : (esUber
+              ? 'Abonás por transferencia, nos pasás el <strong>comprobante por WhatsApp</strong> y coordinamos el Uber Moto.'
+              : 'Abonás por transferencia (o efectivo al retirar), nos pasás el <strong>comprobante por WhatsApp</strong> y coordinamos.');
+        postpayStepsEl.innerHTML = esCuotas
+          ? `
+            <div class="flex items-start gap-2">
+              <span class="w-4 h-4 rounded-full bg-[#75AADB]/20 text-[#BAE6FD] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Pagás <strong>solo los productos</strong> en hasta 3 cuotas sin interés en Mercado Pago.</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="w-4 h-4 rounded-full bg-[#6FA367]/25 text-[#9FD696] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>${paso2Cuotas}</span>
+            </div>
+          `
+          : `
+            <div class="flex items-start gap-2">
+              <span class="w-4 h-4 rounded-full bg-[#75AADB]/20 text-[#BAE6FD] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Tocás el botón de abajo y se abre WhatsApp con tu pedido ya armado.</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="w-4 h-4 rounded-full bg-[#6FA367]/25 text-[#9FD696] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>${paso2Contado}</span>
+            </div>
+          `;
+      }
     }
 
     /* =========================================================================
@@ -3474,14 +3526,15 @@
                 unitPriceCuotas: getCartItemUnitPrice(i, true)
               })),
               promoDiscount: promoDesc,
-              shippingCost: state.envioCosto,
+              shippingCost: 0,
+              estimatedShippingCost: state.envioCosto,
               shippingLabel: envioLabel,
               cp: state.cp,
               clubId: clubIdVal
             };
             try {
               localStorage.setItem('mimat_last_mp_order', JSON.stringify({
-                itemsTxt, envioLabel, lineaCp, total, ptsGanados, clubIdVal
+                itemsTxt, envioLabel, lineaCp, total, envioCosto: state.envioCosto, ptsGanados, clubIdVal
               }));
             } catch (e) {}
 
@@ -3831,24 +3884,37 @@
         if (st === 'approved') {
           state.carrito = [];
           renderCart();
+          const detWa = saved ? `\n\n${saved.itemsTxt}\nEntrega: ${saved.envioLabel}${saved.lineaCp}\nAbonado en MP (productos): ${formatARS(saved.total)}` : '';
+          const msgWa = `¡Hola ${CONFIG.marca}! Acabo de abonar mi pedido en 3 cuotas sin interés por Mercado Pago${ref ? ` (Ref: ${ref})` : ''}.${detWa}\n\nTe adjunto el comprobante de pago para coordinar el despacho/retiro.`;
+          const waHref = `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(msgWa)}`;
           openInfoModal('¡Pago aprobado en Mercado Pago!', `
             <div class="space-y-3 text-sm text-zinc-200">
               <div class="p-3.5 rounded-2xl bg-[#4F7A48]/20 border border-[#6FA367]/45 text-[#B8DEB2] text-xs font-semibold">
                 Tu compra en hasta 3 cuotas sin interés fue confirmada automáticamente.${ref ? ` Referencia: <strong>${esc(ref)}</strong>.` : ''}
               </div>
-              <p class="text-xs text-zinc-300 leading-relaxed">
-                Escribinos por WhatsApp con tu nombre para coordinar el despacho o el retiro en Tucumán.
-              </p>
+              <div class="rounded-2xl bg-[#11151B] border border-[#75AADB]/25 p-3.5 space-y-2 text-xs text-zinc-300 leading-relaxed">
+                <p class="font-bold text-white">Último paso para despachar tu pedido:</p>
+                <div class="flex items-start gap-2">
+                  <span class="w-4 h-4 rounded-full bg-[#75AADB]/20 text-[#BAE6FD] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span>Guardá o sacale captura al <strong>comprobante de Mercado Pago</strong>.</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="w-4 h-4 rounded-full bg-[#6FA367]/25 text-[#9FD696] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span>Envianos el comprobante por WhatsApp para coordinar el envío (y abonar el envío aparte si corresponde) o el retiro en Plazoleta Mitre.</span>
+                </div>
+              </div>
               <button type="button" id="btn-mp-wa-confirm" class="w-full py-3 rounded-full btn-white-pill text-xs font-extrabold">
-                Avisar por WhatsApp y coordinar entrega
+                Enviar comprobante por WhatsApp
               </button>
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="block text-center text-[11px] font-semibold text-[#9FD696] hover:underline">
+                Si no se abre solo, tocá acá para abrir WhatsApp →
+              </a>
             </div>
           `);
           setTimeout(() => {
             const b = document.getElementById('btn-mp-wa-confirm');
             if (b) b.addEventListener('click', () => {
-              const det = saved ? `\n\n${saved.itemsTxt}\nEntrega: ${saved.envioLabel}${saved.lineaCp}\nTotal abonado: ${formatARS(saved.total)}` : '';
-              goToWhatsApp(`¡Hola ${CONFIG.marca}! Acabo de abonar mi pedido en 3 cuotas sin interés por Mercado Pago${ref ? ` (Ref: ${ref})` : ''}.${det}`, 'Abriendo WhatsApp');
+              goToWhatsApp(msgWa, 'Abriendo WhatsApp');
             });
           }, 50);
         } else if (st === 'pending' || st === 'in_process') {
