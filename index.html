@@ -1214,6 +1214,25 @@
             />
           </div>
 
+          <div id="cart-alias-box" class="rounded-2xl bg-[#11151B] border border-[#6FA367]/35 p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold text-[#B8DEB2]">Datos para transferir (20% OFF)</span>
+              <span class="text-[10px] font-semibold text-zinc-400">Acreditación inmediata</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 rounded-xl bg-[#0A0C0F] border border-white/10 px-3 py-2">
+              <div class="min-w-0">
+                <p class="text-[10px] text-zinc-400 uppercase tracking-wider">Alias</p>
+                <p id="cart-alias-value" class="text-sm font-black text-white tracking-wide select-all">mimattuc</p>
+              </div>
+              <button type="button" id="btn-copy-alias" class="px-3 py-1.5 rounded-full bg-[#6FA367]/25 border border-[#6FA367]/50 text-[#B8DEB2] text-[11px] font-bold hover:bg-[#6FA367]/35 transition shrink-0">
+                Copiar alias
+              </button>
+            </div>
+            <p class="text-[11px] text-zinc-300 leading-snug">
+              Titular: <strong class="text-white">Fabrizzio Augusto Grangetto</strong> · <span class="text-zinc-400">Bind Pago</span>
+            </p>
+          </div>
+
           <div id="cart-postpay-box" class="rounded-2xl bg-[#11151B] border border-[#75AADB]/25 p-3 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-extrabold text-white tracking-tight">¿Cómo sigue después de pagar?</span>
@@ -1528,6 +1547,9 @@
       tiktokUsuario: 'mimat.tuc',
       instagramFollowersEndpoint: '', // Opcional: pegá acá una URL HTTPS (Graph API / Cloudflare Worker) que devuelva { "followers_count": 1234 }
       whatsappNumero: '5493815826171', // WhatsApp real de MimaT (549 + 3815826171)
+      aliasTransferencia: 'mimattuc',
+      titularTransferencia: 'Fabrizzio Augusto Grangetto',
+      billeteraTransferencia: 'Bind Pago',
       descuentoTransferencia: 20,      // Porcentaje OFF transferencia (ej: 20 = 20% OFF)
       cuotasSinInteres: 3,
       precioGrabado: 4500,
@@ -2727,6 +2749,9 @@
         <div class="flex justify-between text-[11px] text-[#9FD696] pt-1"><span>Puntos Club MimaT que sumás</span><strong>+${Math.floor(subtotalFinal / 1000)} pts</strong></div>
       `;
 
+      const aliasBoxEl = document.getElementById('cart-alias-box');
+      if (aliasBoxEl) aliasBoxEl.classList.toggle('hidden', esCuotas);
+
       const postpayStepsEl = document.getElementById('cart-postpay-steps');
       const waDirectEl = document.getElementById('cart-wa-direct-link');
       if (waDirectEl) {
@@ -2742,10 +2767,10 @@
               ? 'Nos mandás el <strong>comprobante por WhatsApp</strong> y coordinamos el envío por Uber Moto.'
               : 'Nos mandás el <strong>comprobante por WhatsApp</strong> y coordinamos el retiro en Plazoleta Mitre.');
         const paso2Contado = esAndreani
-          ? 'Abonás por transferencia, nos pasás el <strong>comprobante por WhatsApp</strong> y te lo despachamos.'
+          ? `Transferís al alias <strong>${CONFIG.aliasTransferencia}</strong>, nos pasás el <strong>comprobante por WhatsApp</strong> y te lo despachamos.`
           : (esUber
-              ? 'Abonás por transferencia, nos pasás el <strong>comprobante por WhatsApp</strong> y coordinamos el Uber Moto.'
-              : 'Abonás por transferencia (o efectivo al retirar), nos pasás el <strong>comprobante por WhatsApp</strong> y coordinamos.');
+              ? `Transferís al alias <strong>${CONFIG.aliasTransferencia}</strong>, nos pasás el <strong>comprobante por WhatsApp</strong> y coordinamos el Uber Moto.`
+              : `Transferís al alias <strong>${CONFIG.aliasTransferencia}</strong> (o efectivo al retirar), nos pasás el <strong>comprobante por WhatsApp</strong> y coordinamos.`);
         postpayStepsEl.innerHTML = esCuotas
           ? `
             <div class="flex items-start gap-2">
@@ -3176,7 +3201,7 @@
       const openPayInfo = () => openInfoModal('Medios de pago', `
         <ul class="space-y-2.5 text-zinc-300">
           <li>• <strong class="text-white">Hasta 3 cuotas sin interés:</strong> con tarjeta de crédito a través de <strong>Mercado Pago</strong> (solo sobre los productos; el envío se abona aparte por transferencia o en destino).</li>
-          <li>• <strong class="text-[#9FD696]">20% OFF Contado:</strong> abonando por transferencia bancaria (todo el país) o en efectivo únicamente al retirar en zona Plazoleta Mitre.</li>
+          <li>• <strong class="text-[#9FD696]">20% OFF Contado:</strong> abonando por transferencia bancaria al alias <strong class="text-white">mimattuc</strong> (Fabrizzio Augusto Grangetto — Bind Pago) o en efectivo únicamente al retirar en zona Plazoleta Mitre.</li>
           <li>• Los envíos por Uber Moto, Andreani y Vía Cargo se abonan previamente antes del despacho.</li>
         </ul>
       `);
@@ -3479,6 +3504,28 @@
       const btnPayCuo = document.getElementById('btn-cart-pay-cuotas');
       if (btnPayCont) btnPayCont.addEventListener('click', () => { state.pago = 'transferencia'; renderCart(); });
       if (btnPayCuo) btnPayCuo.addEventListener('click', () => { state.pago = 'cuotas3'; renderCart(); });
+      const btnCopyAlias = document.getElementById('btn-copy-alias');
+      if (btnCopyAlias) {
+        btnCopyAlias.addEventListener('click', async () => {
+          const aliasTxt = CONFIG.aliasTransferencia || 'mimattuc';
+          try {
+            await navigator.clipboard.writeText(aliasTxt);
+          } catch (e) {
+            const ta = document.createElement('textarea');
+            ta.value = aliasTxt;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          const prev = btnCopyAlias.textContent;
+          btnCopyAlias.textContent = '¡Copiado!';
+          showToast(`Alias ${aliasTxt} copiado`);
+          setTimeout(() => { btnCopyAlias.textContent = prev; }, 1800);
+        });
+      }
 
       document.getElementById('btn-cart-checkout').addEventListener('click', async () => {
         if (state.carrito.length === 0) return;
@@ -3501,10 +3548,10 @@
           ? `Subtotal productos: ${formatARS(subFinal)} (+ envío Uber Moto en Tucumán a coordinar)`
           : `Total: ${formatARS(total)}`;
         const cierre = esUber
-          ? '\n\n¿Me pasás el alias para abonar y coordinamos el Uber Moto?'
+          ? `\n\nTe transfiero al alias ${CONFIG.aliasTransferencia} y te paso el comprobante para coordinar el Uber Moto.`
           : (esAndreani
-              ? '\n\n¿Me pasás el alias para abonar y te mando el comprobante?'
-              : '\n\n¿Me pasás el alias para abonar y coordinamos el retiro?');
+              ? `\n\nTe transfiero al alias ${CONFIG.aliasTransferencia} y te paso el comprobante para coordinar el envío.`
+              : `\n\nTe paso el comprobante (alias ${CONFIG.aliasTransferencia}) o abono al retirar en Plazoleta Mitre.`);
         if (window.fbq) {
           window.fbq('track', 'InitiateCheckout', {
             value: total,
