@@ -1818,7 +1818,8 @@
         precioLista: 39900,
         stock: 1,
         destacado: true,
-        permiteGrabado: false,
+        permiteGrabado: true,
+        grabadoTipo: 'yerbero',
         pesoKg: 0.85,
         anchoCm: 22,
         profundidadCm: 22,
@@ -1835,7 +1836,8 @@
         precioLista: 64900,
         stock: 1,
         destacado: true,
-        permiteGrabado: false,
+        permiteGrabado: true,
+        grabadoTipo: 'mate',
         pesoKg: 2.2,
         anchoCm: 24,
         profundidadCm: 24,
@@ -3336,15 +3338,16 @@
         btnEngYes.classList.add('eng-pill-idle');
         btnEngYes.classList.remove('eng-pill-active');
       }
+      const esGrabadoYerbero = p.grabadoTipo === 'yerbero' || p.categoria === 'yerberos';
       const engTitleEl = document.getElementById('pm-engraving-title');
       if (engTitleEl) {
-        engTitleEl.textContent = p.categoria === 'yerberos'
+        engTitleEl.textContent = esGrabadoYerbero
           ? 'Grabado láser en yerbero de gamuza'
           : 'Grabado láser en virola (Mate Imperial)';
       }
       const engGalEl = document.getElementById('pm-engraving-gallery');
       if (engGalEl && p.permiteGrabado) {
-        const examples = p.categoria === 'yerberos'
+        const examples = esGrabadoYerbero
           ? [
               { img: IMGS["I41"], label: 'San Martín de Tucumán', cap: 'Grabado láser en yerbero: San Martín de Tucumán' },
               { img: IMGS["I40"], label: 'Atlético Tucumán', cap: 'Grabado láser en yerbero: Atlético Tucumán' }
